@@ -542,17 +542,33 @@
               </div>
             </div>
 
-            <!-- Add-ons Selector (Eco Lunchboxes, Cutlery) -->
+            <!-- Add-ons Selector (Eco Lunchboxes, Cutlery) with Number System -->
             <div class="cat-order-addons-wrap">
               <div class="cat-addons-toggle-title">Event Add-ons:</div>
-              <label class="cat-order-addon-item">
-                <input type="checkbox" id="catAddonLunchboxes">
-                <span>Individual Lunch Boxes (+$1.50/guest)</span>
-              </label>
-              <label class="cat-order-addon-item">
-                <input type="checkbox" id="catAddonCutlery">
-                <span>Eco Serviettes &amp; Cutlery Sets (+$1.00/guest)</span>
-              </label>
+              
+              <div class="cat-addon-row">
+                <div class="cat-addon-info">
+                  <span class="cat-addon-name">Individual Lunch Boxes</span>
+                  <span class="cat-addon-price">$1.50 each</span>
+                </div>
+                <div class="cat-addon-stepper">
+                  <button type="button" class="cat-addon-stepper-btn" id="catAddonLunchboxesDec" aria-label="Decrease lunch boxes">−</button>
+                  <input type="number" id="catAddonLunchboxesQty" class="cat-addon-qty-input" min="0" max="999" value="0" aria-label="Individual Lunch Boxes quantity">
+                  <button type="button" class="cat-addon-stepper-btn" id="catAddonLunchboxesInc" aria-label="Increase lunch boxes">+</button>
+                </div>
+              </div>
+
+              <div class="cat-addon-row">
+                <div class="cat-addon-info">
+                  <span class="cat-addon-name">Eco Serviettes &amp; Cutlery Sets</span>
+                  <span class="cat-addon-price">$1.00 each</span>
+                </div>
+                <div class="cat-addon-stepper">
+                  <button type="button" class="cat-addon-stepper-btn" id="catAddonCutleryDec" aria-label="Decrease cutlery sets">−</button>
+                  <input type="number" id="catAddonCutleryQty" class="cat-addon-qty-input" min="0" max="999" value="0" aria-label="Eco Serviettes & Cutlery Sets quantity">
+                  <button type="button" class="cat-addon-stepper-btn" id="catAddonCutleryInc" aria-label="Increase cutlery sets">+</button>
+                </div>
+              </div>
             </div>
 
             <!-- Financial Summary Lines -->

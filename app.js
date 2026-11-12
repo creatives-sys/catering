@@ -4451,9 +4451,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="cat-back-option-price">${priceLine}</span>
               </div>
               <div class="cat-back-stepper">
-                <button type="button" onclick="window.fhApp.adjustBackQty('${dish.id}', '${opt.key}', -1)">-</button>
-                <input type="number" min="0" value="${optQty}" onchange="window.fhApp.setBackQty('${dish.id}', '${opt.key}', this.value)" aria-label="${opt.label} count">
-                <button type="button" onclick="window.fhApp.adjustBackQty('${dish.id}', '${opt.key}', 1)">+</button>
+                <button type="button" onclick="window.fhApp.adjustBackQty('${dish.id}', '${opt.key}', -1)" aria-label="Decrease ${opt.label}">-</button>
+                <input type="number" id="catQtyInput_${dish.id}_${opt.key}" min="0" value="${optQty}" onchange="window.fhApp.setBackQty('${dish.id}', '${opt.key}', this.value)" oninput="window.fhApp.setBackQty('${dish.id}', '${opt.key}', this.value)" aria-label="${opt.label} count">
+                <button type="button" onclick="window.fhApp.adjustBackQty('${dish.id}', '${opt.key}', 1)" aria-label="Increase ${opt.label}">+</button>
               </div>
             </div>
           `;
@@ -4488,8 +4488,8 @@ document.addEventListener('DOMContentLoaded', () => {
                       <span class="cat-dish-price-main">$${dish.price.toFixed(2)}</span>
                       <span class="cat-dish-min-note">${dish.unitName}${dish.min > 1 ? ` &middot; Min ${dish.min}` : ''}</span>
                     </div>
-                    <button type="button" class="cat-open-flip-btn" onclick="window.fhApp.flipCard('${dish.id}')">
-                      ${isAllocated ? `Edit (${orderData.totalQty})` : 'Add to order'}
+                    <button type="button" class="cat-open-flip-btn" onclick="window.fhApp.flipCard('${dish.id}')" aria-label="Add ${dish.name} to order">
+                      ${isAllocated ? `Edit Options (${orderData.totalQty})` : 'Add to order'}
                     </button>
                   </div>
                 </div>
@@ -4512,9 +4512,9 @@ document.addEventListener('DOMContentLoaded', () => {
                       <span class="cat-back-option-price">$${dish.price.toFixed(2)} each</span>
                     </div>
                     <div class="cat-back-stepper">
-                      <button type="button" onclick="window.fhApp.adjustBackQty('${dish.id}', 'std', -1)">-</button>
-                      <input type="number" min="0" value="${currentQ.std}" onchange="window.fhApp.setBackQty('${dish.id}', 'std', this.value)" aria-label="Standard option quantity">
-                      <button type="button" onclick="window.fhApp.adjustBackQty('${dish.id}', 'std', 1)">+</button>
+                      <button type="button" onclick="window.fhApp.adjustBackQty('${dish.id}', 'std', -1)" aria-label="Decrease standard count">-</button>
+                      <input type="number" id="catQtyInput_${dish.id}_std" min="0" value="${currentQ.std}" onchange="window.fhApp.setBackQty('${dish.id}', 'std', this.value)" oninput="window.fhApp.setBackQty('${dish.id}', 'std', this.value)" aria-label="Standard option quantity">
+                      <button type="button" onclick="window.fhApp.adjustBackQty('${dish.id}', 'std', 1)" aria-label="Increase standard count">+</button>
                     </div>
                   </div>
 
@@ -4562,6 +4562,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const dish = cateringDishes.find(d => d.id === dishId);
       if (!dish) return;
 
+      // Unflip any other open cards
+      document.querySelectorAll('.cat-dish-card.is-flipped').forEach(c => {
+        if (c.id !== `catCard_${dishId}`) c.classList.remove('is-flipped');
+      });
+
       // Initialize temp state if not exists
       if (!cardTempQty[dishId]) {
         const existing = orderAllocations[dishId];
@@ -4574,6 +4579,8 @@ document.addEventListener('DOMContentLoaded', () => {
         };
       }
 
+      updateBackFaceLive(dishId);
+
       card.classList.add('is-flipped');
       setTimeout(() => {
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -4585,13 +4592,26 @@ document.addEventListener('DOMContentLoaded', () => {
       if (card) card.classList.remove('is-flipped');
     };
 
-    // Live update for back face steppers
+    // Live update for back face steppers (no page re-rendering required)
     function updateBackFaceLive(dishId) {
       const dish = cateringDishes.find(d => d.id === dishId);
       if (!dish) return;
 
       const qState = cardTempQty[dishId] || { std: dish.min || 1 };
       const evalState = evaluateDishQuantities(dish, qState);
+
+      const stdInput = document.getElementById(`catQtyInput_${dishId}_std`);
+      if (stdInput && parseInt(stdInput.value, 10) !== qState.std) {
+        stdInput.value = qState.std;
+      }
+
+      (dish.options || []).forEach(opt => {
+        const optInput = document.getElementById(`catQtyInput_${dishId}_${opt.key}`);
+        const currentVal = qState[opt.key] || 0;
+        if (optInput && parseInt(optInput.value, 10) !== currentVal) {
+          optInput.value = currentVal;
+        }
+      });
 
       const alertEl = document.getElementById(`catAlert_${dishId}`);
       const totalLabelEl = document.getElementById(`catTotalLabel_${dishId}`);
@@ -4602,7 +4622,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (evalState.minOrderError || evalState.optionErrors.length > 0) {
           alertEl.innerHTML = `
             <div class="cat-back-alert">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
               <div>${evalState.minOrderError || evalState.optionErrors.join('<br>')}</div>
             </div>
           `;
@@ -4617,19 +4637,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     window.fhApp.adjustBackQty = (dishId, key, delta) => {
-      if (!cardTempQty[dishId]) cardTempQty[dishId] = { std: 0 };
+      const dish = cateringDishes.find(d => d.id === dishId);
+      if (!dish) return;
+
+      if (!cardTempQty[dishId]) {
+        const existing = orderAllocations[dishId];
+        cardTempQty[dishId] = {
+          std: existing ? existing.std : (dish.min || 1),
+          ...(dish.options || []).reduce((acc, opt) => {
+            acc[opt.key] = existing ? (existing[opt.key] || 0) : 0;
+            return acc;
+          }, {})
+        };
+      }
+
       const curr = parseInt(cardTempQty[dishId][key], 10) || 0;
       cardTempQty[dishId][key] = Math.max(0, curr + delta);
 
-      // Re-render that card's inputs or update inputs directly
-      renderDishesDeck();
-      // Keep flipped
-      const card = document.getElementById(`catCard_${dishId}`);
-      if (card) card.classList.add('is-flipped');
+      updateBackFaceLive(dishId);
     };
 
     window.fhApp.setBackQty = (dishId, key, val) => {
-      if (!cardTempQty[dishId]) cardTempQty[dishId] = { std: 0 };
+      const dish = cateringDishes.find(d => d.id === dishId);
+      if (!dish) return;
+
+      if (!cardTempQty[dishId]) {
+        const existing = orderAllocations[dishId];
+        cardTempQty[dishId] = {
+          std: existing ? existing.std : (dish.min || 1),
+          ...(dish.options || []).reduce((acc, opt) => {
+            acc[opt.key] = existing ? (existing[opt.key] || 0) : 0;
+            return acc;
+          }, {})
+        };
+      }
+
       cardTempQty[dishId][key] = Math.max(0, parseInt(val, 10) || 0);
       updateBackFaceLive(dishId);
     };
@@ -4652,9 +4694,17 @@ document.addEventListener('DOMContentLoaded', () => {
         totalCost: evalState.totalCost
       };
 
+      // 1. Unflip card smoothly
       window.fhApp.unflipCard(dishId);
-      renderDishesDeck();
+
+      // 2. Immediately update sidebar order summary
       renderLiveOrderSummary();
+
+      // 3. Update deck after unflip animation finishes
+      setTimeout(() => {
+        renderDishesDeck();
+      }, 350);
+
       showToast(`Added ${evalState.totalQty}x ${dish.name} to order.`);
     };
 
@@ -4720,28 +4770,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         return `
-          <div class="cat-receipt-item" style="padding: 12px 0; border-bottom: 1px solid var(--fh-border, #e5e8e2); display: flex; flex-direction: column; gap: 4px;">
+          <div class="cat-receipt-item" style="padding: 10px 0; border-bottom: 1px dashed var(--fh-border, #e5e8e2); display: flex; flex-direction: column; gap: 4px;">
             <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
-              <strong style="font-family: var(--font-brand); font-size: 0.92rem; color: var(--fh-charcoal, #151814); font-weight: 600;">${dish.name}</strong>
-              <span style="font-family: var(--font-brand); font-weight: 700; color: var(--fh-charcoal, #151814);">$${alloc.totalCost.toFixed(2)}</span>
+              <strong style="font-family: var(--font-brand); font-size: 0.88rem; color: var(--fh-charcoal, #151814); font-weight: 600; line-height: 1.25;">${dish.name}</strong>
+              <span style="font-family: var(--font-brand); font-weight: 700; color: var(--fh-charcoal, #151814); font-size: 0.9rem; white-space: nowrap;">$${alloc.totalCost.toFixed(2)}</span>
             </div>
-            <div style="font-family: var(--font-brand); font-size: 0.76rem; color: #666666; line-height: 1.4;">
-              ${details.join(' &middot; ')}
+            <div style="font-family: var(--font-brand); font-size: 0.74rem; color: #666666; line-height: 1.35;">
+              ${details.length > 0 ? details.join(' &middot; ') : `${alloc.totalQty} items`} &middot; $${dish.price.toFixed(2)} ea
             </div>
-            <div style="display: flex; gap: 14px; margin-top: 4px;">
-              <button type="button" style="background: none; border: 0; padding: 0; color: var(--fh-primary-dark, #2d3b2d); font-weight: 600; text-decoration: underline; font-family: var(--font-brand); font-size: 0.75rem; cursor: pointer;" onclick="window.fhApp.flipCard('${dish.id}')">Edit</button>
-              <button type="button" style="background: none; border: 0; padding: 0; color: #dc2626; text-decoration: underline; font-family: var(--font-brand); font-size: 0.75rem; cursor: pointer;" onclick="window.fhApp.removeCatOrderLine('${dish.id}')">Remove</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+              <span style="font-family: var(--font-brand); font-size: 0.76rem; font-weight: 600; color: #1c211e;">Qty: ${alloc.totalQty}</span>
+              <div style="display: flex; gap: 12px; align-items: center;">
+                <button type="button" style="background: none; border: 0; padding: 0; color: var(--fh-primary-dark, #2d3b2d); font-weight: 600; text-decoration: underline; font-family: var(--font-brand); font-size: 0.74rem; cursor: pointer;" onclick="window.fhApp.flipCard('${dish.id}')">Edit Options</button>
+                <button type="button" style="background: none; border: 0; padding: 0; color: #dc2626; text-decoration: underline; font-family: var(--font-brand); font-size: 0.74rem; cursor: pointer;" onclick="window.fhApp.removeCatOrderLine('${dish.id}')">Remove</button>
+              </div>
             </div>
           </div>
         `;
-      }).join('');
+      }).filter(Boolean).join('');
 
       if (receiptItemsList) {
-        if (orderKeys.length === 0) {
+        if (!itemsHtml || itemsHtml.trim() === '') {
           receiptItemsList.innerHTML = `
-            <div class="cat-order-empty-state" id="catReceiptEmpty">
-              <div class="cat-order-empty-title">Nothing added yet</div>
-              <div class="cat-order-empty-text">Click <strong>Add to order</strong> on any dish to choose standard and dietary counts.</div>
+            <div class="cat-order-empty-state" id="catReceiptEmpty" style="text-align: center; padding: 1.5rem 0.5rem; color: #717171;">
+              <div style="font-size: 0.95rem; font-weight: 600; color: var(--fh-charcoal, #1c211e); margin-bottom: 0.25rem;">Nothing added yet</div>
+              <div style="font-size: 0.78rem; color: #717171; line-height: 1.4;">Click <strong>Add to order</strong> on any dish to select options and build your catering menu.</div>
             </div>
           `;
         } else {
@@ -4749,16 +4802,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Addons calculation
-      const hasLunchboxes = document.getElementById('catAddonLunchboxes')?.checked || false;
-      const hasCutlery = document.getElementById('catAddonCutlery')?.checked || false;
-      const lunchboxCost = hasLunchboxes ? (totalGuests * 1.50) : 0;
-      const cutleryCost = hasCutlery ? (totalGuests * 1.00) : 0;
+      // Addons calculation (Number input & stepper system)
+      const lunchboxesInput = document.getElementById('catAddonLunchboxesQty');
+      const cutleryInput = document.getElementById('catAddonCutleryQty');
+
+      let lunchboxQty = 0;
+      let cutleryQty = 0;
+
+      if (lunchboxesInput) {
+        lunchboxQty = Math.max(0, parseInt(lunchboxesInput.value, 10) || 0);
+      } else {
+        const hasLunchboxes = document.getElementById('catAddonLunchboxes')?.checked || false;
+        lunchboxQty = hasLunchboxes ? totalGuests : 0;
+      }
+
+      if (cutleryInput) {
+        cutleryQty = Math.max(0, parseInt(cutleryInput.value, 10) || 0);
+      } else {
+        const hasCutlery = document.getElementById('catAddonCutlery')?.checked || false;
+        cutleryQty = hasCutlery ? totalGuests : 0;
+      }
+
+      const lunchboxCost = lunchboxQty * 1.50;
+      const cutleryCost = cutleryQty * 1.00;
       const addonsTotal = lunchboxCost + cutleryCost;
 
       // Delivery fee
       const deliveryFee = fulfillment === 'delivery' ? 60.00 : 0.00;
-      const grandTotal = foodSubtotal > 0 ? (foodSubtotal + addonsTotal + deliveryFee) : 0.00;
+      const grandTotal = (foodSubtotal > 0 || addonsTotal > 0) ? (foodSubtotal + addonsTotal + deliveryFee) : 0.00;
       const gstAmount = grandTotal > 0 ? (grandTotal / 11) : 0.00;
 
       // Display sync
@@ -4774,7 +4845,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // Mobile Floating Action Bar Sync (Dynamic update for 0/25 Fed & Total)
       const mfbFedTally = document.getElementById('catMfbFedTally');
       const mfbTotalDisplay = document.getElementById('catMfbTotalDisplay');
-      if (mfbFedTally) mfbFedTally.textContent = `${totalPortions} / ${totalGuests} Fed`;
+      if (mfbFedTally) {
+        mfbFedTally.textContent = quickGuestsVal ? `${totalPortions} / ${totalGuests} Fed` : `${totalPortions} Portions`;
+      }
       if (mfbTotalDisplay) mfbTotalDisplay.textContent = `$${grandTotal.toFixed(2)}`;
 
       // Tally & Progress
@@ -4795,13 +4868,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (paramsSummary) {
-        paramsSummary.innerHTML = `${totalGuests} guests &middot; ${evDateFormatted} &middot; ${fulfillment === 'delivery' ? 'Delivery ($60)' : 'Kew Pickup (Free)'}`;
+        const guestsPrefix = quickGuestsVal ? `${totalGuests} guests &middot; ` : '';
+        paramsSummary.innerHTML = `${guestsPrefix}${evDateFormatted} &middot; ${fulfillment === 'delivery' ? 'Delivery ($60)' : 'Kew Pickup (Free)'}`;
       }
 
       // Checkout Summary Text Sync
       const checkoutSummaryText = document.getElementById('catCheckoutSummaryText');
       if (checkoutSummaryText) {
-        checkoutSummaryText.innerHTML = `${totalGuests} Guests &middot; ${evDateFormatted} &middot; ${fulfillment === 'delivery' ? 'Delivery' : 'Pickup'} &middot; Total $${grandTotal.toFixed(2)}`;
+        const guestsPrefix = quickGuestsVal ? `${totalGuests} Guests &middot; ` : '';
+        checkoutSummaryText.innerHTML = `${guestsPrefix}${evDateFormatted} &middot; ${fulfillment === 'delivery' ? 'Delivery' : 'Pickup'} &middot; Total $${grandTotal.toFixed(2)}`;
       }
 
       // Toggle delivery fields in checkout
@@ -4863,6 +4938,43 @@ document.addEventListener('DOMContentLoaded', () => {
     receiptBackdrop?.addEventListener('click', closeCartDrawer);
 
     // Live Change Listeners for Addons & Dates (Instant calculation)
+    function setupAddonStepper(inputId, decBtnId, incBtnId) {
+      const input = document.getElementById(inputId);
+      const decBtn = document.getElementById(decBtnId);
+      const incBtn = document.getElementById(incBtnId);
+
+      if (!input) return;
+
+      decBtn?.addEventListener('click', () => {
+        let val = Math.max(0, (parseInt(input.value, 10) || 0) - 1);
+        input.value = val;
+        renderLiveOrderSummary();
+      });
+
+      incBtn?.addEventListener('click', () => {
+        let val = Math.max(0, (parseInt(input.value, 10) || 0) + 1);
+        input.value = val;
+        renderLiveOrderSummary();
+      });
+
+      input.addEventListener('input', () => {
+        if (input.value !== '' && parseInt(input.value, 10) < 0) {
+          input.value = 0;
+        }
+        renderLiveOrderSummary();
+      });
+
+      input.addEventListener('change', () => {
+        if (input.value === '' || isNaN(parseInt(input.value, 10)) || parseInt(input.value, 10) < 0) {
+          input.value = 0;
+        }
+        renderLiveOrderSummary();
+      });
+    }
+
+    setupAddonStepper('catAddonLunchboxesQty', 'catAddonLunchboxesDec', 'catAddonLunchboxesInc');
+    setupAddonStepper('catAddonCutleryQty', 'catAddonCutleryDec', 'catAddonCutleryInc');
+
     document.getElementById('catAddonLunchboxes')?.addEventListener('change', renderLiveOrderSummary);
     document.getElementById('catAddonCutlery')?.addEventListener('change', renderLiveOrderSummary);
     quickEventDate?.addEventListener('change', renderLiveOrderSummary);
