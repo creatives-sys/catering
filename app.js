@@ -7042,6 +7042,1254 @@ document.addEventListener('DOMContentLoaded', () => {
     startAutoplay();
   }
 
+  // --------------------------------------------------------------------------
+  // 22. Create Your Own Lunch Box Builder (lunch-box.html)
+  // --------------------------------------------------------------------------
+  function initLunchBoxBuilder() {
+    const studio = document.getElementById('lunchBoxStudio');
+    if (!studio) return;
+
+    const BOX_SIZES = {
+      small: {
+        id: 'small',
+        name: 'Small',
+        label: 'Small Lunch Box',
+        price: 16.90,
+        badge: 'Light Lunch',
+        desc: 'Perfect for a crisp solo desk lunch or light afternoon bite.',
+        allowances: {
+          base: 1,
+          proteins: 1,
+          salads: 1,
+          dressings: 1,
+          extras: 0,
+          sweets: 0,
+          drinks: 0
+        },
+        summaryPills: ['1 Base', '1 Protein', '1 Salad', '1 Dressing']
+      },
+      medium: {
+        id: 'medium',
+        name: 'Medium',
+        label: 'Medium Lunch Box',
+        price: 23.90,
+        badge: 'Most Popular',
+        desc: 'Balanced artisan lunch with double salads and a savoury side.',
+        allowances: {
+          base: 1,
+          proteins: 1,
+          salads: 2,
+          dressings: 1,
+          extras: 1,
+          sweets: 0,
+          drinks: 0
+        },
+        summaryPills: ['1 Base', '1 Protein', '2 Salads', '1 Dressing', '1 Side']
+      },
+      large: {
+        id: 'large',
+        name: 'Large',
+        label: 'Large Lunch Box',
+        price: 31.90,
+        badge: 'Grand Feast',
+        desc: 'Generous executive lunch with double protein, double salad, side & pâtisserie finish.',
+        allowances: {
+          base: 1,
+          proteins: 2,
+          salads: 2,
+          dressings: 2,
+          extras: 1,
+          sweets: 1,
+          drinks: 0
+        },
+        summaryPills: ['1 Base', '2 Proteins', '2 Salads', '2 Dressings', '1 Side', '1 Sweet']
+      }
+    };
+
+    const LB_CATEGORIES = [
+      {
+        key: 'base',
+        title: 'Base',
+        shortTitle: 'Base',
+        subtitle: 'Start with artisan bread, warm grains, or crisp greens',
+        icon: 'assets/images/catering-icons/cat-focaccia.png',
+        extraCost: 4.00,
+        required: true
+      },
+      {
+        key: 'proteins',
+        title: 'Proteins',
+        shortTitle: 'Proteins',
+        subtitle: 'Choose from our Kew kitchen proteins',
+        icon: 'assets/images/catering-icons/cat-proteins.png',
+        extraCost: 6.50,
+        required: true
+      },
+      {
+        key: 'salads',
+        title: 'Salads',
+        shortTitle: 'Salads',
+        subtitle: 'Seasonal market salads prepared fresh daily',
+        icon: 'assets/images/catering-icons/cat-salads.png',
+        extraCost: 5.00,
+        required: true
+      },
+      {
+        key: 'dressings',
+        title: 'Dressings & Sauces',
+        shortTitle: 'Dressings',
+        subtitle: 'Housemade aiolis, vinaigrettes & herb dressings',
+        icon: 'assets/images/catering-icons/cat-canapes.png',
+        extraCost: 1.50,
+        required: false
+      },
+      {
+        key: 'extras',
+        title: 'Sides & Extras',
+        shortTitle: 'Sides',
+        subtitle: 'Add whatever extra crunch, warmth or nourishment you need',
+        icon: 'assets/images/catering-icons/cat-brunch.png',
+        extraCost: 3.50,
+        required: false
+      },
+      {
+        key: 'sweets',
+        title: 'Sweet Finish',
+        shortTitle: 'Sweets',
+        subtitle: 'Freshly baked Frank & Harri pâtisserie bites',
+        icon: 'assets/images/catering-icons/cat-desserts.png',
+        extraCost: 4.90,
+        required: false
+      },
+      {
+        key: 'drinks',
+        title: 'Drinks',
+        shortTitle: 'Drinks',
+        subtitle: 'Chilled juices, cold brew & sparkling spritzers',
+        icon: 'assets/images/catering-icons/cat-boxes.png',
+        extraCost: 4.50,
+        required: false
+      }
+    ];
+
+    const LB_ITEMS = [
+      // BASE
+      {
+        id: 'base-rosemary-focaccia',
+        category: 'base',
+        name: 'Rosemary & Sea Salt Focaccia',
+        desc: 'Slow-fermented sourdough slab with extra virgin olive oil & flaky salt.',
+        diet: ['VG', 'DF'],
+        upgrade: 0,
+        image: 'assets/images/real/focaccia-classic.png'
+      },
+      {
+        id: 'base-pesto-focaccia',
+        category: 'base',
+        name: 'Pesto & Stracciatella Focaccia',
+        desc: 'Basil pesto, torn fresh stracciatella & roasted cherry tomato.',
+        diet: ['V'],
+        upgrade: 1.50,
+        image: 'assets/images/real/focaccia-pesto.png'
+      },
+      {
+        id: 'base-harissa-focaccia',
+        category: 'base',
+        name: 'Harissa Roast Veg Focaccia',
+        desc: 'Warm spiced harissa glaze with charred seasonal vegetables.',
+        diet: ['VG', 'DF'],
+        upgrade: 1.00,
+        image: 'assets/images/real/focaccia-harissa.png'
+      },
+      {
+        id: 'base-quinoa-rice',
+        category: 'base',
+        name: 'Warm Tricolour Quinoa & Wild Rice',
+        desc: 'Fluffy protein-rich grains tossed lightly with lemon & herbs.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        image: 'assets/images/real/cypriot-grain-salad.png'
+      },
+      {
+        id: 'base-market-greens',
+        category: 'base',
+        name: 'Baby Rocket & Spinach Bed',
+        desc: 'Crisp local leaves for a light, low-carb salad bowl foundation.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        image: 'assets/images/collection-salads.png'
+      },
+      {
+        id: 'base-gf-roll',
+        category: 'base',
+        name: 'Artisan Gluten-Free Roll',
+        desc: 'Soft seeded bakery roll toasted lightly to order.',
+        diet: ['GF', 'V'],
+        upgrade: 1.50,
+        image: 'assets/images/real/ribbon-sandwiches.jpg'
+      },
+
+      // PROTEINS
+      {
+        id: 'prot-poached-chicken',
+        category: 'proteins',
+        name: 'Poached Free-Range Chicken',
+        desc: 'Tender lemon & thyme poached chicken breast, sliced to serve.',
+        diet: ['GF', 'DF'],
+        upgrade: 0,
+        image: 'assets/images/hero-catering.png'
+      },
+      {
+        id: 'prot-chicken-goujons',
+        category: 'proteins',
+        name: 'Parmesan Chicken Goujons',
+        desc: 'Golden free-range strips coated in aged Reggiano gluten-free crumb.',
+        diet: ['GF'],
+        upgrade: 0,
+        image: 'assets/images/collection-kids.jpg'
+      },
+      {
+        id: 'prot-atlantic-salmon',
+        category: 'proteins',
+        name: 'Atlantic Baked Salmon',
+        desc: 'Oven-roasted Tasmanian fillet glazed with honey, dill & toasted almonds.',
+        diet: ['GF'],
+        upgrade: 3.50,
+        image: 'assets/images/hero-catering.png'
+      },
+      {
+        id: 'prot-smoked-salmon',
+        category: 'proteins',
+        name: 'Smoked Tasmanian Salmon',
+        desc: 'Cold-smoked ribbons with capers, dill & cracked black pepper.',
+        diet: ['GF', 'DF'],
+        upgrade: 3.00,
+        image: 'assets/images/real/ribbon-sandwiches.jpg'
+      },
+      {
+        id: 'prot-victorian-lamb',
+        category: 'proteins',
+        name: 'Slow-Cooked Victorian Lamb',
+        desc: '12-hour braised shoulder with thyme jus, cranberries & sumac eschalots.',
+        diet: ['GF', 'DF'],
+        upgrade: 4.50,
+        image: 'assets/images/hero-catering-banner-alt.jpg'
+      },
+      {
+        id: 'prot-eggplant-schnitzel',
+        category: 'proteins',
+        name: 'Roasted Eggplant Schnitzel',
+        desc: 'Thick-cut eggplant in crisp gluten-free panko crumb with lemon.',
+        diet: ['GF', 'V'],
+        upgrade: 0,
+        image: 'assets/images/collection-salads.png'
+      },
+      {
+        id: 'prot-sesame-tofu',
+        category: 'proteins',
+        name: 'Sticky Sesame Tofu',
+        desc: 'Crispy organic tofu cubes glazed in ginger sweet & sour reduction.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        image: 'assets/images/real/cypriot-grain-salad.png'
+      },
+      {
+        id: 'prot-seared-halloumi',
+        category: 'proteins',
+        name: 'Seared Halloumi & Roast Peppers',
+        desc: 'Golden Cypriot halloumi slices with sweet charred capsicum.',
+        diet: ['GF', 'V'],
+        upgrade: 1.50,
+        image: 'assets/images/real/mini-quiche.jpg'
+      },
+
+      // SALADS
+      {
+        id: 'sal-cypriot-grain',
+        category: 'salads',
+        name: 'Cypriot Grain Salad',
+        desc: 'Farro & French lentils with pomegranate, toasted almonds, herbs & labneh.',
+        diet: ['V'],
+        upgrade: 0,
+        image: 'assets/images/real/cypriot-grain-salad.png'
+      },
+      {
+        id: 'sal-potato',
+        category: 'salads',
+        name: 'Chat Potato & Salsa Verde',
+        desc: 'Twice-cooked chat potatoes, green salsa verde mayo & crisp pancetta.',
+        diet: ['GF', 'DF'],
+        upgrade: 0,
+        image: 'assets/images/real/potato-salad.png'
+      },
+      {
+        id: 'sal-supergreen',
+        category: 'salads',
+        name: 'Supergreen Kale & Quinoa',
+        desc: 'Tuscan kale, edamame, tricolour quinoa, pepitas & creamy goat feta.',
+        diet: ['GF', 'V'],
+        upgrade: 0,
+        image: 'assets/images/collection-salads.png'
+      },
+      {
+        id: 'sal-heirloom-tomato',
+        category: 'salads',
+        name: 'Heirloom Tomato & Cucumber',
+        desc: 'Vine tomatoes, Lebanese cucumber, pickled red onion & basil oil.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        image: 'assets/images/collection-salads.png'
+      },
+      {
+        id: 'sal-roast-pumpkin',
+        category: 'salads',
+        name: 'Roast Pumpkin & Chickpea',
+        desc: 'Honey-roast Jap pumpkin, crispy chickpeas, baby spinach & tahini.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        image: 'assets/images/real/cypriot-grain-salad.png'
+      },
+      {
+        id: 'sal-fruit-medallion',
+        category: 'salads',
+        name: 'Seasonal Fruit & Berry Bowl',
+        desc: 'Fresh strawberries, blueberries, melon, mint & citrus zest.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 1.50,
+        image: 'assets/images/hero-catering-banner-alt.jpg'
+      },
+
+      // DRESSINGS
+      {
+        id: 'drs-green-goddess',
+        category: 'dressings',
+        name: 'Green Goddess Herb',
+        desc: 'Bright blend of basil, tarragon, chives & creamy lemon yoghurt.',
+        diet: ['GF', 'V'],
+        upgrade: 0,
+        image: 'assets/images/collection-salads.png'
+      },
+      {
+        id: 'drs-honey-mustard',
+        category: 'dressings',
+        name: 'Honey Mustard Aioli',
+        desc: 'Wholegrain Dijon folded with Victorian blossom honey & lemon.',
+        diet: ['GF', 'DF', 'V'],
+        upgrade: 0,
+        image: 'assets/images/real/potato-salad.png'
+      },
+      {
+        id: 'drs-dill-creme',
+        category: 'dressings',
+        name: 'Dill Crème Fraîche',
+        desc: 'Cool silky crème fraîche speckled with fresh garden dill.',
+        diet: ['GF', 'V'],
+        upgrade: 0,
+        image: 'assets/images/real/cypriot-grain-salad.png'
+      },
+      {
+        id: 'drs-garlic-aioli',
+        category: 'dressings',
+        name: 'Roasted Garlic Aioli',
+        desc: 'Classic whole-egg emulsion with slow-roasted garlic cloves.',
+        diet: ['GF', 'DF', 'V'],
+        upgrade: 0,
+        image: 'assets/images/real/mini-sausage-rolls.jpg'
+      },
+      {
+        id: 'drs-lemon-vinaigrette',
+        category: 'dressings',
+        name: 'Lemon Olive Oil Vinaigrette',
+        desc: 'Cold-pressed Victorian olive oil, fresh lemon & Dijon.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        image: 'assets/images/collection-salads.png'
+      },
+      {
+        id: 'drs-ginger-sesame',
+        category: 'dressings',
+        name: 'Ginger Sesame Lime',
+        desc: 'Aromatic toasted sesame, grated ginger & bright lime juice.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        image: 'assets/images/real/cypriot-grain-salad.png'
+      },
+
+      // SIDES & EXTRAS
+      {
+        id: 'ext-avocado',
+        category: 'extras',
+        name: 'Half Avocado & Sea Salt',
+        desc: 'Ripe smashed or sliced avocado topped with Maldon sea salt.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        extraPrice: 3.00,
+        image: 'assets/images/collection-salads.png'
+      },
+      {
+        id: 'ext-hummus-crisps',
+        category: 'extras',
+        name: 'Hummus & Focaccia Crisps',
+        desc: 'Whipped spiced chickpea hummus with oven-baked sourdough shards.',
+        diet: ['DF', 'V', 'VG'],
+        upgrade: 0,
+        extraPrice: 3.50,
+        image: 'assets/images/real/focaccia-classic.png'
+      },
+      {
+        id: 'ext-olives-eschalots',
+        category: 'extras',
+        name: 'Marinated Olives & Pickles',
+        desc: 'Citrus-marinated Mount Zero olives with sumac pickled eschalots.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        extraPrice: 2.50,
+        image: 'assets/images/real/cypriot-grain-salad.png'
+      },
+      {
+        id: 'ext-arancini',
+        category: 'extras',
+        name: 'Pumpkin & Sage Arancini (2pc)',
+        desc: 'Golden crisp risotto bites filled with roast pumpkin & mozzarella.',
+        diet: ['V'],
+        upgrade: 1.00,
+        extraPrice: 4.50,
+        image: 'assets/images/real/mini-quiche.jpg'
+      },
+      {
+        id: 'ext-soft-egg',
+        category: 'extras',
+        name: 'Soft-Boiled Free-Range Egg',
+        desc: 'Jammy 6-minute egg halved and dusted with black pepper.',
+        diet: ['GF', 'DF', 'V'],
+        upgrade: 0,
+        extraPrice: 2.50,
+        image: 'assets/images/real/mini-quiche.jpg'
+      },
+      {
+        id: 'ext-sausage-roll',
+        category: 'extras',
+        name: 'Artisan Sausage Roll',
+        desc: 'Flaky all-butter puff pastry filled with seasoned pork & fennel.',
+        diet: [],
+        upgrade: 0.50,
+        extraPrice: 4.00,
+        image: 'assets/images/real/mini-sausage-rolls.jpg'
+      },
+
+      // SWEETS
+      {
+        id: 'swt-choc-cookie',
+        category: 'sweets',
+        name: 'Dark Choc Chip Cookie',
+        desc: 'Chewy Kew bakehouse cookie loaded with Callebaut dark chocolate.',
+        diet: ['V'],
+        upgrade: 0,
+        extraPrice: 4.50,
+        image: 'assets/images/real/choc-chip-cookies.jpg'
+      },
+      {
+        id: 'swt-mini-croissant',
+        category: 'sweets',
+        name: 'Mini Butter Croissant',
+        desc: '27-layer French cultured butter viennoiserie baked fresh each morning.',
+        diet: ['V'],
+        upgrade: 0,
+        extraPrice: 4.90,
+        image: 'assets/images/real/mini-croissants-box.png'
+      },
+      {
+        id: 'swt-mini-cupcake',
+        category: 'sweets',
+        name: 'Vanilla Raspberry Cupcake',
+        desc: 'Madagascan vanilla sponge crowned with tangy raspberry buttercream.',
+        diet: ['V'],
+        upgrade: 0.50,
+        extraPrice: 5.20,
+        image: 'assets/images/real/vanilla-raspberry-cupcakes.png'
+      },
+      {
+        id: 'swt-pastry-duo',
+        category: 'sweets',
+        name: 'Petite Pastry Pairing',
+        desc: 'Two mini assorted pastries (pain au chocolat & seasonal danish).',
+        diet: ['V'],
+        upgrade: 2.00,
+        extraPrice: 6.90,
+        image: 'assets/images/real/mini-pastries-box.png'
+      },
+      {
+        id: 'swt-cake-slice',
+        category: 'sweets',
+        name: 'Signature Cake Tasting Cube',
+        desc: 'Indulgent square from our rotating weekly celebration cake flavours.',
+        diet: ['V'],
+        upgrade: 1.50,
+        extraPrice: 6.50,
+        image: 'assets/images/real/cake-tasting-box.png'
+      },
+
+      // DRINKS
+      {
+        id: 'drk-citrus-spritz',
+        category: 'drinks',
+        name: 'Sparkling Citrus Spritz',
+        desc: 'Lightly fizzy blood orange, lemon & rosemary botanical soda (330ml).',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        extraPrice: 4.50,
+        image: 'assets/images/hero-catering-banner-alt.jpg'
+      },
+      {
+        id: 'drk-orange-juice',
+        category: 'drinks',
+        name: 'Cold-Pressed Orange Juice',
+        desc: '100% pure Victorian Valencia oranges pressed cold each morning.',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        extraPrice: 5.50,
+        image: 'assets/images/hero-catering-banner-alt.jpg'
+      },
+      {
+        id: 'drk-cold-brew',
+        category: 'drinks',
+        name: 'Kew Batch Cold Brew',
+        desc: 'Smooth 16-hour steeped specialty coffee served chilled (250ml).',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        extraPrice: 5.50,
+        image: 'assets/images/hero-catering.png'
+      },
+      {
+        id: 'drk-spring-water',
+        category: 'drinks',
+        name: 'Still Spring Water',
+        desc: 'Chilled Victorian alpine spring water in glass bottle (500ml).',
+        diet: ['GF', 'DF', 'V', 'VG'],
+        upgrade: 0,
+        extraPrice: 3.00,
+        image: 'assets/images/hero-catering-banner-alt.jpg'
+      }
+    ];
+
+    // 7-Step Minimal Interactive Wizard Definition
+    const LB_STEPS = [
+      { key: 'size', label: 'Size', kicker: 'Step 01 of 07', title: 'Choose your box size', desc: 'Pick Small, Medium, or Large. You can always add extra items beyond the included allowance.' },
+      { key: 'base', label: 'Base', kicker: 'Step 02 of 07', title: 'Pick your base', desc: 'Start with slow-fermented focaccia, warm grains, or a crisp green bed.', cats: ['base'], hasDiet: true },
+      { key: 'proteins', label: 'Proteins', kicker: 'Step 03 of 07', title: 'Choose your proteins', desc: 'Select from our Kew kitchen proteins — extra choices beyond your allowance are added automatically.', cats: ['proteins'], hasDiet: true },
+      { key: 'salads', label: 'Salads', kicker: 'Step 04 of 07', title: 'Add seasonal salads', desc: 'Prepared fresh every morning with local Victorian produce.', cats: ['salads'], hasDiet: true },
+      { key: 'extras', label: 'Extras', kicker: 'Step 05 of 07', title: 'Dressings & sides', desc: 'Pair housemade dressings with any extra warmth, crunch, or goodness you need.', cats: ['dressings', 'extras'], hasDiet: true },
+      { key: 'pairings', label: 'Pairings', kicker: 'Step 06 of 07', title: 'Sweet finish & drinks', desc: 'Optional pâtisserie bites and chilled beverages — skip ahead anytime.', cats: ['sweets', 'drinks'], hasDiet: true },
+      { key: 'review', label: 'Review', kicker: 'Step 07 of 07', title: 'Review your lunch box', desc: 'Confirm every choice, add a recipient label if needed, and send to your shopping bag.' }
+    ];
+
+    // Builder State
+    const state = {
+      stepIndex: 0,
+      size: 'medium',
+      dietFilter: '',
+      qty: 1,
+      includeCutlery: false,
+      label: '',
+      notes: '',
+      selections: {
+        base: [],
+        proteins: [],
+        salads: [],
+        dressings: [],
+        extras: [],
+        sweets: [],
+        drinks: []
+      }
+    };
+
+    // DOM References
+    const stepperList = document.getElementById('lbwStepperList');
+    const progressFill = document.getElementById('lbwProgressFill');
+    const stepperMobileLabel = document.getElementById('lbwStepperMobileLabel');
+    const stage = document.getElementById('lbwStage');
+    const stageHeader = document.getElementById('lbwStageHeader');
+    const stageBody = document.getElementById('lbwStageBody');
+    const backBtn = document.getElementById('lbwBackBtn');
+    const nextBtn = document.getElementById('lbwNextBtn');
+    const nextBtnLabel = document.getElementById('lbwNextBtnLabel');
+    const dockSizeEl = document.getElementById('lbwDockSize');
+    const dockCountEl = document.getElementById('lbwDockCount');
+    const dockTotalEl = document.getElementById('lbwDockTotal');
+    const summaryToggleBtn = document.getElementById('lbwSummaryToggleBtn');
+
+    // Quick-Peek Drawer References
+    const summaryCard = document.getElementById('lbSummaryCard');
+    const summaryBackdrop = document.getElementById('lbSummaryBackdrop');
+    const summaryCloseBtn = document.getElementById('lbSummaryCloseBtn');
+    const summarySizeBadge = document.getElementById('lbSummarySizeBadge');
+    const summaryProgressText = document.getElementById('lbSummaryProgressText');
+    const summaryProgressPct = document.getElementById('lbSummaryProgressPct');
+    const summaryProgressFill = document.getElementById('lbSummaryProgressFill');
+    const summarySlots = document.getElementById('lbSummarySlots');
+    const basePriceEl = document.getElementById('lbBasePrice');
+    const upgradesPriceEl = document.getElementById('lbUpgradesPrice');
+    const upgradesRowEl = document.getElementById('lbUpgradesRow');
+    const cutleryRowEl = document.getElementById('lbCutleryRow');
+    const cutleryPriceEl = document.getElementById('lbCutleryPrice');
+    const drawerQtyLabel = document.getElementById('lbDrawerQtyLabel');
+    const grandTotalEl = document.getElementById('lbGrandTotal');
+    const drawerReviewBtn = document.getElementById('lbDrawerReviewBtn');
+    const resetBtn = document.getElementById('lbResetBtn');
+
+    function getSizeConfig() {
+      return BOX_SIZES[state.size] || BOX_SIZES.medium;
+    }
+
+    function getItemById(itemId) {
+      return LB_ITEMS.find(i => i.id === itemId);
+    }
+
+    function getCategoryConfig(key) {
+      return LB_CATEGORIES.find(c => c.key === key);
+    }
+
+    function getStepIndexForCategory(catKey) {
+      const idx = LB_STEPS.findIndex(s => s.cats && s.cats.includes(catKey));
+      return idx > -1 ? idx : 0;
+    }
+
+    function computeCategoryPricing(catKey) {
+      const sizeCfg = getSizeConfig();
+      const catCfg = getCategoryConfig(catKey);
+      const allowance = sizeCfg.allowances[catKey] || 0;
+      const selectedIds = state.selections[catKey] || [];
+      let extraTotal = 0;
+
+      const entries = selectedIds.map((id, idx) => {
+        const item = getItemById(id);
+        if (!item) return null;
+        const isExtraSlot = idx >= allowance;
+        const unitExtra = isExtraSlot
+          ? (item.extraPrice !== undefined ? item.extraPrice : (catCfg.extraCost + (item.upgrade || 0)))
+          : (item.upgrade || 0);
+        extraTotal += unitExtra;
+        return {
+          item,
+          idx,
+          isExtraSlot,
+          unitExtra: Math.round(unitExtra * 100) / 100
+        };
+      }).filter(Boolean);
+
+      return { allowance, entries, extraTotal: Math.round(extraTotal * 100) / 100 };
+    }
+
+    function computeTotals() {
+      const sizeCfg = getSizeConfig();
+      let upgradesTotal = 0;
+      let filledCoreSlots = 0;
+      let totalCoreSlots = 0;
+      let totalItemsCount = 0;
+
+      LB_CATEGORIES.forEach(cat => {
+        const { allowance, entries, extraTotal } = computeCategoryPricing(cat.key);
+        upgradesTotal += extraTotal;
+        totalItemsCount += entries.length;
+        if (allowance > 0) {
+          totalCoreSlots += allowance;
+          filledCoreSlots += Math.min(allowance, entries.length);
+        }
+      });
+
+      const cutleryCost = state.includeCutlery ? 1.00 : 0;
+      const perBoxTotal = Math.round((sizeCfg.price + upgradesTotal + cutleryCost) * 100) / 100;
+      const grandTotal = Math.round((perBoxTotal * state.qty) * 100) / 100;
+
+      return {
+        sizeCfg,
+        upgradesTotal: Math.round(upgradesTotal * 100) / 100,
+        cutleryCost,
+        perBoxTotal,
+        grandTotal,
+        filledCoreSlots,
+        totalCoreSlots,
+        totalItemsCount
+      };
+    }
+
+    function getOptionPreviewPrice(catKey, item) {
+      const sizeCfg = getSizeConfig();
+      const catCfg = getCategoryConfig(catKey);
+      const allowance = sizeCfg.allowances[catKey] || 0;
+      const selectedIds = state.selections[catKey] || [];
+      const existingIdx = selectedIds.indexOf(item.id);
+
+      if (existingIdx > -1) {
+        const isExtraSlot = existingIdx >= allowance;
+        const charge = isExtraSlot
+          ? (item.extraPrice !== undefined ? item.extraPrice : (catCfg.extraCost + (item.upgrade || 0)))
+          : (item.upgrade || 0);
+        if (charge === 0) return { text: 'Included', cls: '' };
+        return { text: isExtraSlot ? `Extra +$${charge.toFixed(2)}` : `+$${charge.toFixed(2)}`, cls: isExtraSlot ? 'is-extra' : '' };
+      }
+
+      const nextIsExtra = selectedIds.length >= allowance;
+      const charge = nextIsExtra
+        ? (item.extraPrice !== undefined ? item.extraPrice : (catCfg.extraCost + (item.upgrade || 0)))
+        : (item.upgrade || 0);
+      if (charge === 0) return { text: 'Included', cls: '' };
+      return {
+        text: nextIsExtra ? (allowance === 0 ? `+$${charge.toFixed(2)}` : `Extra +$${charge.toFixed(2)}`) : `+$${charge.toFixed(2)}`,
+        cls: nextIsExtra ? 'is-extra' : ''
+      };
+    }
+
+    function isStepComplete(step) {
+      if (step.key === 'size') return !!state.size;
+      if (step.key === 'review') return false;
+      if (!step.cats) return false;
+      return step.cats.some(k => (state.selections[k] || []).length > 0);
+    }
+
+    function animateStage() {
+      if (!stage) return;
+      stage.style.animation = 'none';
+      void stage.offsetHeight;
+      stage.style.animation = '';
+    }
+
+    function goToStep(index, shouldScroll = true) {
+      const clamped = Math.max(0, Math.min(LB_STEPS.length - 1, index));
+      state.stepIndex = clamped;
+      state.dietFilter = '';
+      animateStage();
+      renderAll();
+      if (shouldScroll) {
+        const anchor = document.getElementById('lunchBoxStudio');
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderStepper() {
+      if (!stepperList) return;
+      const pct = LB_STEPS.length > 1 ? Math.round((state.stepIndex / (LB_STEPS.length - 1)) * 100) : 0;
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (stepperMobileLabel) {
+        stepperMobileLabel.textContent = `Step ${state.stepIndex + 1} of ${LB_STEPS.length} · ${LB_STEPS[state.stepIndex].label}`;
+      }
+
+      stepperList.innerHTML = LB_STEPS.map((step, idx) => {
+        const isActive = idx === state.stepIndex;
+        const isDone = !isActive && (idx < state.stepIndex || isStepComplete(step));
+        return `
+          <li>
+            <button type="button" class="lbw-step-node ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''}" data-lbw-step="${idx}" aria-current="${isActive ? 'step' : 'false'}">
+              <span class="lbw-step-dot">${isDone ? '✓' : idx + 1}</span>
+              <span class="lbw-step-label">${step.label}</span>
+            </button>
+          </li>
+        `;
+      }).join('');
+
+      stepperList.querySelectorAll('[data-lbw-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goToStep(parseInt(btn.getAttribute('data-lbw-step'), 10) || 0, false);
+        });
+      });
+    }
+
+    function renderStageHeader(step) {
+      if (!stageHeader) return;
+      const dietHtml = step.hasDiet ? `
+        <div class="lbw-stage-controls">
+          <div class="lbw-diet-group" role="group" aria-label="Filter by dietary preference">
+            ${['', 'GF', 'DF', 'V', 'VG'].map(code => `
+              <button type="button" class="lbw-diet-btn ${state.dietFilter === code ? 'active' : ''}" data-lbw-diet="${code}">${code || 'All'}</button>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      stageHeader.innerHTML = `
+        <div>
+          <span class="lbw-stage-kicker">${step.kicker}</span>
+          <h2 class="lbw-stage-title">${step.title}</h2>
+          <p class="lbw-stage-desc">${step.desc}</p>
+        </div>
+        ${dietHtml}
+      `;
+
+      stageHeader.querySelectorAll('[data-lbw-diet]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dietFilter = btn.getAttribute('data-lbw-diet') || '';
+          renderStageHeader(step);
+          renderStageBody(step);
+        });
+      });
+    }
+
+    function renderAllowancePill(catKey) {
+      const sizeCfg = getSizeConfig();
+      const allowance = sizeCfg.allowances[catKey] || 0;
+      const count = (state.selections[catKey] || []).length;
+      if (allowance === 0) {
+        return `<span class="lb-allowance-pill ${count > 0 ? 'is-extra' : ''}">${count > 0 ? `${count} selected` : 'Optional'}</span>`;
+      }
+      if (count > allowance) {
+        return `<span class="lb-allowance-pill is-extra">${allowance} incl. · +${count - allowance} extra</span>`;
+      }
+      if (count === allowance) {
+        return `<span class="lb-allowance-pill is-full">✓ ${count} of ${allowance} included</span>`;
+      }
+      return `<span class="lb-allowance-pill">${count} of ${allowance} included</span>`;
+    }
+
+    function renderOptionGridHtml(catKey) {
+      const selectedIds = state.selections[catKey] || [];
+      const filteredItems = LB_ITEMS.filter(item => {
+        if (item.category !== catKey) return false;
+        if (!state.dietFilter) return true;
+        return (item.diet || []).includes(state.dietFilter);
+      });
+
+      if (filteredItems.length === 0) {
+        return `<div class="lbw-empty-note">No options match <strong>${state.dietFilter}</strong>. Tap <strong>All</strong> to show everything.</div>`;
+      }
+
+      return filteredItems.map(item => {
+        const isSelected = selectedIds.includes(item.id);
+        const priceInfo = getOptionPreviewPrice(catKey, item);
+        const dietHtml = (item.diet || []).map(d => `<span class="lbw-opt-diet">${d}</span>`).join('');
+        return `
+          <button type="button" class="lbw-option-item ${isSelected ? 'is-selected' : ''}" data-lb-toggle="${item.id}" aria-pressed="${isSelected}">
+            <img src="${item.image}" alt="${item.name}" class="lbw-opt-thumb" loading="lazy">
+            <div class="lbw-opt-content">
+              <div class="lbw-opt-top">
+                <h4 class="lbw-opt-name">${item.name}</h4>
+              </div>
+              <p class="lbw-opt-desc">${item.desc}</p>
+              <div class="lbw-opt-bottom">
+                <span class="lbw-opt-price ${priceInfo.cls}">${priceInfo.text}</span>
+                ${dietHtml}
+              </div>
+            </div>
+            <span class="lbw-opt-ring" aria-hidden="true">✓</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStageBody(step) {
+      if (!stageBody) return;
+
+      if (step.key === 'size') {
+        stageBody.innerHTML = `
+          <div class="lbw-size-grid">
+            ${Object.values(BOX_SIZES).map(sz => {
+              const active = state.size === sz.id;
+              return `
+                <button type="button" class="lbw-size-card ${active ? 'active' : ''}" data-lb-size="${sz.id}" aria-pressed="${active}">
+                  <span class="lbw-size-meta">${sz.badge}</span>
+                  <div class="lbw-size-head">
+                    <h3 class="lbw-size-name">${sz.name}</h3>
+                    <span class="lbw-size-price">$${sz.price.toFixed(2)}</span>
+                  </div>
+                  <p class="lbw-size-desc">${sz.desc}</p>
+                  <ul class="lbw-size-includes">
+                    ${sz.summaryPills.map(p => `<li>· ${p}</li>`).join('')}
+                  </ul>
+                  <span class="lbw-size-cta">${active ? '✓ Selected' : 'Select ' + sz.name}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        stageBody.querySelectorAll('[data-lb-size]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const newSize = btn.getAttribute('data-lb-size');
+            if (!newSize || !BOX_SIZES[newSize]) return;
+            state.size = newSize;
+            renderAll();
+          });
+        });
+        return;
+      }
+
+      if (step.key === 'review') {
+        const totals = computeTotals();
+        const { sizeCfg, upgradesTotal, cutleryCost, perBoxTotal, grandTotal } = totals;
+
+        const rowsHtml = [
+          `
+            <div class="lbw-review-row">
+              <div>
+                <div class="lbw-review-cat">Box Size</div>
+                <div class="lbw-review-val"><strong>${sizeCfg.label}</strong> — $${sizeCfg.price.toFixed(2)} base</div>
+              </div>
+              <button type="button" class="lbw-review-edit" data-lbw-edit="0">Change</button>
+            </div>
+          `,
+          ...LB_CATEGORIES.map(cat => {
+            const { entries } = computeCategoryPricing(cat.key);
+            const editIdx = getStepIndexForCategory(cat.key);
+            const text = entries.length === 0
+              ? 'None selected'
+              : entries.map(e => e.unitExtra > 0 ? `${e.item.name} (+$${e.unitExtra.toFixed(2)})` : e.item.name).join(' · ');
+            return `
+              <div class="lbw-review-row">
+                <div>
+                  <div class="lbw-review-cat">${cat.title}</div>
+                  <div class="lbw-review-val ${entries.length === 0 ? 'is-empty' : ''}">${text}</div>
+                </div>
+                <button type="button" class="lbw-review-edit" data-lbw-edit="${editIdx}">${entries.length === 0 ? 'Add' : 'Edit'}</button>
+              </div>
+            `;
+          })
+        ].join('');
+
+        stageBody.innerHTML = `
+          <div class="lbw-review-grid">
+            <div class="lbw-review-receipt">${rowsHtml}</div>
+
+            <div class="lbw-review-side">
+              <div class="lbw-review-panel">
+                <div class="lb-field-group">
+                  <label for="lbwLabelInput">Box Label / Name (Optional)</label>
+                  <input type="text" id="lbwLabelInput" class="lb-input" maxlength="40" placeholder="e.g. Sarah — Gluten-Free" value="${state.label.replace(/"/g, '&quot;')}">
+                </div>
+                <div class="lb-field-group">
+                  <label for="lbwNotesInput">Allergy or Prep Notes (Optional)</label>
+                  <input type="text" id="lbwNotesInput" class="lb-input" maxlength="140" placeholder="e.g. Dressing on the side" value="${state.notes.replace(/"/g, '&quot;')}">
+                </div>
+                <label class="lb-cutlery-toggle">
+                  <span style="display:flex;align-items:center;gap:8px;">
+                    <input type="checkbox" id="lbwCutleryInput" ${state.includeCutlery ? 'checked' : ''}>
+                    <span>Eco Serviette &amp; Cutlery</span>
+                  </span>
+                  <strong style="color: var(--fh-primary-dark);">+$1.00</strong>
+                </label>
+              </div>
+
+              <div class="lbw-review-panel">
+                <div class="lb-qty-row">
+                  <span class="lb-qty-label">Quantity</span>
+                  <div class="lb-qty-stepper">
+                    <button type="button" id="lbwQtyDec" aria-label="Decrease box quantity">−</button>
+                    <span id="lbwQtyVal">${state.qty}</span>
+                    <button type="button" id="lbwQtyInc" aria-label="Increase box quantity">+</button>
+                  </div>
+                </div>
+
+                <div class="lb-price-breakdown" style="border-top: 1px solid #edf0eb; padding-top: 0.65rem;">
+                  <div class="lb-price-row"><span>Base box</span><span>$${sizeCfg.price.toFixed(2)}</span></div>
+                  ${upgradesTotal > 0 ? `<div class="lb-price-row"><span>Upgrades &amp; extras</span><span>+$${upgradesTotal.toFixed(2)}</span></div>` : ''}
+                  ${cutleryCost > 0 ? `<div class="lb-price-row"><span>Eco cutlery set</span><span>+$${cutleryCost.toFixed(2)}</span></div>` : ''}
+                  <div class="lb-price-row"><span>Each box</span><span>$${perBoxTotal.toFixed(2)}</span></div>
+                  <div class="lb-price-row is-total"><span>Total</span><span>$${grandTotal.toFixed(2)}</span></div>
+                </div>
+
+                <div class="lb-summary-actions">
+                  <button type="button" class="lb-add-bag-btn" id="lbwAddBagBtn">
+                    <span>Add to Shopping Bag</span>
+                    <span>·</span>
+                    <span>$${grandTotal.toFixed(2)}</span>
+                  </button>
+                  <div class="lb-secondary-actions">
+                    <button type="button" class="lb-secondary-btn" id="lbwBuildAnotherBtn">+ Add &amp; Build Another</button>
+                    <button type="button" class="lb-secondary-btn" id="lbwClearBtn">Clear</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        stageBody.querySelectorAll('[data-lbw-edit]').forEach(btn => {
+          btn.addEventListener('click', () => goToStep(parseInt(btn.getAttribute('data-lbw-edit'), 10) || 0, true));
+        });
+        document.getElementById('lbwLabelInput')?.addEventListener('input', (e) => { state.label = e.target.value; });
+        document.getElementById('lbwNotesInput')?.addEventListener('input', (e) => { state.notes = e.target.value; });
+        document.getElementById('lbwCutleryInput')?.addEventListener('change', (e) => {
+          state.includeCutlery = !!e.target.checked;
+          renderStageBody(step);
+          renderDock();
+          renderSummaryDrawer();
+        });
+        document.getElementById('lbwQtyDec')?.addEventListener('click', () => {
+          state.qty = Math.max(1, state.qty - 1);
+          renderStageBody(step);
+          renderDock();
+          renderSummaryDrawer();
+        });
+        document.getElementById('lbwQtyInc')?.addEventListener('click', () => {
+          state.qty = Math.min(200, state.qty + 1);
+          renderStageBody(step);
+          renderDock();
+          renderSummaryDrawer();
+        });
+        document.getElementById('lbwAddBagBtn')?.addEventListener('click', () => addCurrentBoxToBag(false));
+        document.getElementById('lbwBuildAnotherBtn')?.addEventListener('click', () => addCurrentBoxToBag(true));
+        document.getElementById('lbwClearBtn')?.addEventListener('click', () => resetBoxState(true));
+        return;
+      }
+
+      // Food / Option Steps (1 or 2 categories per step)
+      const cats = step.cats || [];
+      stageBody.innerHTML = cats.map(catKey => {
+        const catCfg = getCategoryConfig(catKey);
+        return `
+          <div class="lbw-subgroup">
+            ${cats.length > 1 ? `
+              <div class="lbw-subgroup-head">
+                <h3 class="lbw-subgroup-title">${catCfg.title}</h3>
+                ${renderAllowancePill(catKey)}
+              </div>
+            ` : `
+              <div class="lbw-subgroup-head" style="justify-content: flex-end; margin-top: -0.65rem;">
+                ${renderAllowancePill(catKey)}
+              </div>
+            `}
+            <div class="lbw-options-grid">
+              ${renderOptionGridHtml(catKey)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      stageBody.querySelectorAll('[data-lb-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          toggleItem(btn.getAttribute('data-lb-toggle'));
+        });
+      });
+    }
+
+    function toggleItem(itemId) {
+      const item = getItemById(itemId);
+      if (!item) return;
+      const list = state.selections[item.category];
+      const idx = list.indexOf(itemId);
+      if (idx > -1) {
+        list.splice(idx, 1);
+      } else {
+        list.push(itemId);
+      }
+      renderStepper();
+      renderStageBody(LB_STEPS[state.stepIndex]);
+      renderDock();
+      renderSummaryDrawer();
+    }
+
+    function renderDock() {
+      const { sizeCfg, grandTotal, totalItemsCount } = computeTotals();
+      if (dockSizeEl) dockSizeEl.textContent = `${sizeCfg.name} Box`;
+      if (dockCountEl) dockCountEl.textContent = `${totalItemsCount} ${totalItemsCount === 1 ? 'item' : 'items'}`;
+      if (dockTotalEl) dockTotalEl.textContent = `$${grandTotal.toFixed(2)}`;
+
+      if (backBtn) backBtn.disabled = state.stepIndex === 0;
+
+      const isLast = state.stepIndex === LB_STEPS.length - 1;
+      if (nextBtnLabel) {
+        nextBtnLabel.textContent = isLast
+          ? `Add to Bag · $${grandTotal.toFixed(2)}`
+          : `Continue to ${LB_STEPS[state.stepIndex + 1].label}`;
+      }
+    }
+
+    function renderSummaryDrawer() {
+      const { sizeCfg, upgradesTotal, cutleryCost, grandTotal, filledCoreSlots, totalCoreSlots } = computeTotals();
+
+      if (summarySizeBadge) summarySizeBadge.textContent = `${sizeCfg.name} Box`;
+
+      const pct = totalCoreSlots > 0 ? Math.min(100, Math.round((filledCoreSlots / totalCoreSlots) * 100)) : 0;
+      if (summaryProgressText) summaryProgressText.innerHTML = `<strong>${filledCoreSlots}</strong> of ${totalCoreSlots} included slots filled`;
+      if (summaryProgressPct) summaryProgressPct.textContent = `${pct}%`;
+      if (summaryProgressFill) summaryProgressFill.style.width = `${pct}%`;
+
+      if (summarySlots) {
+        summarySlots.innerHTML = LB_CATEGORIES.map(cat => {
+          const { allowance, entries } = computeCategoryPricing(cat.key);
+          const countLabel = allowance > 0 ? `${entries.length}/${allowance}` : (entries.length > 0 ? `${entries.length} added` : 'Optional');
+          const bodyHtml = entries.length === 0
+            ? `<button type="button" class="lb-slot-empty-btn" data-lb-jump="${cat.key}">+ Choose ${cat.title.toLowerCase()}</button>`
+            : entries.map(entry => `
+                <div class="lb-slot-item">
+                  <span class="lb-slot-item-name">${entry.item.name}</span>
+                  <span class="lb-slot-item-price ${entry.isExtraSlot ? 'is-extra' : ''}">${entry.unitExtra > 0 ? `+$${entry.unitExtra.toFixed(2)}` : 'Incl.'}</span>
+                  <button type="button" class="lb-slot-item-remove" data-lb-remove="${entry.item.id}" aria-label="Remove ${entry.item.name}">✕</button>
+                </div>
+              `).join('');
+
+          return `
+            <div class="lb-slot-group">
+              <div class="lb-slot-group-head">
+                <span class="lb-slot-group-title">${cat.shortTitle}</span>
+                <span class="lb-slot-group-count">${countLabel}</span>
+              </div>
+              ${bodyHtml}
+            </div>
+          `;
+        }).join('');
+
+        summarySlots.querySelectorAll('[data-lb-remove]').forEach(btn => {
+          btn.addEventListener('click', () => toggleItem(btn.getAttribute('data-lb-remove')));
+        });
+
+        summarySlots.querySelectorAll('[data-lb-jump]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const catKey = btn.getAttribute('data-lb-jump');
+            closeSummaryDrawer();
+            goToStep(getStepIndexForCategory(catKey), true);
+          });
+        });
+      }
+
+      if (basePriceEl) basePriceEl.textContent = `$${sizeCfg.price.toFixed(2)}`;
+      if (upgradesRowEl) upgradesRowEl.style.display = upgradesTotal > 0 ? 'flex' : 'none';
+      if (upgradesPriceEl) upgradesPriceEl.textContent = `+$${upgradesTotal.toFixed(2)}`;
+      if (cutleryRowEl) cutleryRowEl.style.display = cutleryCost > 0 ? 'flex' : 'none';
+      if (cutleryPriceEl) cutleryPriceEl.textContent = `+$${cutleryCost.toFixed(2)}`;
+      if (drawerQtyLabel) drawerQtyLabel.textContent = `${state.qty} ${state.qty === 1 ? 'box' : 'boxes'}`;
+      if (grandTotalEl) grandTotalEl.textContent = `$${grandTotal.toFixed(2)}`;
+    }
+
+    function openSummaryDrawer() {
+      summaryCard?.classList.add('open');
+      summaryBackdrop?.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSummaryDrawer() {
+      summaryCard?.classList.remove('open');
+      summaryBackdrop?.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function addCurrentBoxToBag(shouldReset = false) {
+      const missingCore = [];
+      if (state.selections.base.length === 0) missingCore.push({ label: 'base', step: 1 });
+      if (state.selections.proteins.length === 0) missingCore.push({ label: 'protein', step: 2 });
+      if (state.selections.salads.length === 0) missingCore.push({ label: 'salad', step: 3 });
+
+      if (missingCore.length > 0) {
+        showToast(`Please choose a ${missingCore.map(m => m.label).join(', ')} first.`);
+        goToStep(missingCore[0].step, true);
+        return;
+      }
+
+      const { sizeCfg, perBoxTotal } = computeTotals();
+      const addonsList = [];
+      LB_CATEGORIES.forEach(cat => {
+        const names = (state.selections[cat.key] || []).map(id => getItemById(id)?.name).filter(Boolean);
+        if (names.length > 0) addonsList.push(`${cat.shortTitle}: ${names.join(', ')}`);
+      });
+      if (state.includeCutlery) addonsList.push('Eco Cutlery & Serviette');
+      if (state.notes.trim()) addonsList.push(`Notes: ${state.notes.trim()}`);
+
+      const sig = JSON.stringify({
+        s: state.size,
+        sel: state.selections,
+        cut: state.includeCutlery,
+        lbl: state.label.trim(),
+        nt: state.notes.trim()
+      });
+      let hash = 0;
+      for (let i = 0; i < sig.length; i++) {
+        hash = ((hash << 5) - hash) + sig.charCodeAt(i);
+        hash |= 0;
+      }
+
+      const boxTitle = state.label.trim()
+        ? `Custom ${sizeCfg.name} Lunch Box — ${state.label.trim()}`
+        : `Custom ${sizeCfg.name} Lunch Box`;
+
+      const primaryProtein = state.selections.proteins[0] ? getItemById(state.selections.proteins[0]) : null;
+      const thumbImg = primaryProtein ? primaryProtein.image : 'assets/images/collection-salads.png';
+
+      addToCart({
+        id: `custom-lunchbox-${Math.abs(hash)}`,
+        name: boxTitle,
+        price: perBoxTotal,
+        image: thumbImg,
+        size: `${sizeCfg.name} Box`,
+        flavour: state.selections.proteins.map(id => getItemById(id)?.name).filter(Boolean).join(' & '),
+        hasPlaque: !!state.label.trim(),
+        plaqueText: state.label.trim(),
+        addons: addonsList,
+        qty: state.qty
+      });
+
+      const addedQty = state.qty;
+      closeSummaryDrawer();
+
+      if (shouldReset) {
+        resetBoxState(false);
+        goToStep(0, true);
+        showToast(`Added ${addedQty > 1 ? addedQty + '× ' : ''}${boxTitle} — ready to build your next box!`);
+      } else {
+        openCartDrawer();
+      }
+    }
+
+    function resetBoxState(showMsg = true) {
+      state.selections = {
+        base: [],
+        proteins: [],
+        salads: [],
+        dressings: [],
+        extras: [],
+        sweets: [],
+        drinks: []
+      };
+      state.qty = 1;
+      state.includeCutlery = false;
+      state.label = '';
+      state.notes = '';
+      state.dietFilter = '';
+      renderAll();
+      if (showMsg) showToast('Lunch box cleared.');
+    }
+
+    function renderAll() {
+      const step = LB_STEPS[state.stepIndex];
+      renderStepper();
+      renderStageHeader(step);
+      renderStageBody(step);
+      renderDock();
+      renderSummaryDrawer();
+    }
+
+    // Event bindings
+    backBtn?.addEventListener('click', () => {
+      if (state.stepIndex > 0) goToStep(state.stepIndex - 1, true);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      if (state.stepIndex === LB_STEPS.length - 1) {
+        addCurrentBoxToBag(false);
+      } else {
+        goToStep(state.stepIndex + 1, true);
+      }
+    });
+
+    summaryToggleBtn?.addEventListener('click', openSummaryDrawer);
+    summaryCloseBtn?.addEventListener('click', closeSummaryDrawer);
+    summaryBackdrop?.addEventListener('click', closeSummaryDrawer);
+    drawerReviewBtn?.addEventListener('click', () => {
+      closeSummaryDrawer();
+      goToStep(LB_STEPS.length - 1, true);
+    });
+    resetBtn?.addEventListener('click', () => {
+      resetBoxState(true);
+      closeSummaryDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && summaryCard?.classList.contains('open')) {
+        closeSummaryDrawer();
+      }
+    });
+
+    // Initial Render
+    renderAll();
+  }
+
   initProductDetailPage();
   initProduct3Page();
   initProduct4Page();
@@ -7050,6 +8298,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBoutiqueSection();
   initSalesDepartmentPage();
   initCateringWorkflow();
+  initLunchBoxBuilder();
   updateCartUI();
 });
 
