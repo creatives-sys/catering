@@ -7572,15 +7572,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     ];
 
-    // 7-Step Minimal Interactive Wizard Definition
+    // 7-Step Minimal Interactive Wizard Definition (Title-only, zero clutter)
     const LB_STEPS = [
-      { key: 'size', label: 'Size', kicker: 'Step 01 of 07', title: 'Choose your box size', desc: 'Pick Small, Medium, or Large. You can always add extra items beyond the included allowance.' },
-      { key: 'base', label: 'Base', kicker: 'Step 02 of 07', title: 'Pick your base', desc: 'Start with slow-fermented focaccia, warm grains, or a crisp green bed.', cats: ['base'], hasDiet: true },
-      { key: 'proteins', label: 'Proteins', kicker: 'Step 03 of 07', title: 'Choose your proteins', desc: 'Select from our Kew kitchen proteins — extra choices beyond your allowance are added automatically.', cats: ['proteins'], hasDiet: true },
-      { key: 'salads', label: 'Salads', kicker: 'Step 04 of 07', title: 'Add seasonal salads', desc: 'Prepared fresh every morning with local Victorian produce.', cats: ['salads'], hasDiet: true },
-      { key: 'extras', label: 'Extras', kicker: 'Step 05 of 07', title: 'Dressings & sides', desc: 'Pair housemade dressings with any extra warmth, crunch, or goodness you need.', cats: ['dressings', 'extras'], hasDiet: true },
-      { key: 'pairings', label: 'Pairings', kicker: 'Step 06 of 07', title: 'Sweet finish & drinks', desc: 'Optional pâtisserie bites and chilled beverages — skip ahead anytime.', cats: ['sweets', 'drinks'], hasDiet: true },
-      { key: 'review', label: 'Review', kicker: 'Step 07 of 07', title: 'Review your lunch box', desc: 'Confirm every choice, add a recipient label if needed, and send to your shopping bag.' }
+      { key: 'size', label: 'Size', title: 'Choose your size' },
+      { key: 'base', label: 'Base', title: 'Base', cats: ['base'], hasDiet: true },
+      { key: 'proteins', label: 'Proteins', title: 'Proteins', cats: ['proteins'], hasDiet: true },
+      { key: 'salads', label: 'Salads', title: 'Salads', cats: ['salads'], hasDiet: true },
+      { key: 'extras', label: 'Extras', title: 'Dressings & sides', cats: ['dressings', 'extras'], hasDiet: true },
+      { key: 'pairings', label: 'Pairings', title: 'Sweet & drink', cats: ['sweets', 'drinks'], hasDiet: true },
+      { key: 'review', label: 'Review', title: 'Review' }
     ];
 
     // Builder State
@@ -7807,11 +7807,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ` : '';
 
       stageHeader.innerHTML = `
-        <div>
-          <span class="lbw-stage-kicker">${step.kicker}</span>
-          <h2 class="lbw-stage-title">${step.title}</h2>
-          <p class="lbw-stage-desc">${step.desc}</p>
-        </div>
+        <h2 class="lbw-stage-title">${step.title}</h2>
         ${dietHtml}
       `;
 
@@ -7860,10 +7856,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <button type="button" class="lbw-option-item ${isSelected ? 'is-selected' : ''}" data-lb-toggle="${item.id}" aria-pressed="${isSelected}">
             <img src="${item.image}" alt="${item.name}" class="lbw-opt-thumb" loading="lazy">
             <div class="lbw-opt-content">
-              <div class="lbw-opt-top">
-                <h4 class="lbw-opt-name">${item.name}</h4>
-              </div>
-              <p class="lbw-opt-desc">${item.desc}</p>
+              <h4 class="lbw-opt-name">${item.name}</h4>
               <div class="lbw-opt-bottom">
                 <span class="lbw-opt-price ${priceInfo.cls}">${priceInfo.text}</span>
                 ${dietHtml}
@@ -7885,16 +7878,12 @@ document.addEventListener('DOMContentLoaded', () => {
               const active = state.size === sz.id;
               return `
                 <button type="button" class="lbw-size-card ${active ? 'active' : ''}" data-lb-size="${sz.id}" aria-pressed="${active}">
-                  <span class="lbw-size-meta">${sz.badge}</span>
                   <div class="lbw-size-head">
                     <h3 class="lbw-size-name">${sz.name}</h3>
                     <span class="lbw-size-price">$${sz.price.toFixed(2)}</span>
                   </div>
-                  <p class="lbw-size-desc">${sz.desc}</p>
-                  <ul class="lbw-size-includes">
-                    ${sz.summaryPills.map(p => `<li>· ${p}</li>`).join('')}
-                  </ul>
-                  <span class="lbw-size-cta">${active ? '✓ Selected' : 'Select ' + sz.name}</span>
+                  <p class="lbw-size-summary">${sz.summaryPills.join(' · ')}</p>
+                  <span class="lbw-size-cta">${active ? '✓ Selected' : 'Select'}</span>
                 </button>
               `;
             }).join('')}
@@ -7951,12 +7940,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="lbw-review-side">
               <div class="lbw-review-panel">
                 <div class="lb-field-group">
-                  <label for="lbwLabelInput">Box Label / Name (Optional)</label>
-                  <input type="text" id="lbwLabelInput" class="lb-input" maxlength="40" placeholder="e.g. Sarah — Gluten-Free" value="${state.label.replace(/"/g, '&quot;')}">
+                  <label for="lbwLabelInput">Label</label>
+                  <input type="text" id="lbwLabelInput" class="lb-input" maxlength="40" placeholder="Name (optional)" value="${state.label.replace(/"/g, '&quot;')}">
                 </div>
                 <div class="lb-field-group">
-                  <label for="lbwNotesInput">Allergy or Prep Notes (Optional)</label>
-                  <input type="text" id="lbwNotesInput" class="lb-input" maxlength="140" placeholder="e.g. Dressing on the side" value="${state.notes.replace(/"/g, '&quot;')}">
+                  <label for="lbwNotesInput">Notes</label>
+                  <input type="text" id="lbwNotesInput" class="lb-input" maxlength="140" placeholder="Allergy or prep note" value="${state.notes.replace(/"/g, '&quot;')}">
                 </div>
                 <label class="lb-cutlery-toggle">
                   <span style="display:flex;align-items:center;gap:8px;">
