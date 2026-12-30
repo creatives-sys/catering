@@ -189,10 +189,32 @@
   <main class="lbw-main" id="lunchBoxStudio">
     <div class="lbw-container">
 
-      <!-- Ultra-Minimal Title Only -->
-      <header class="lbw-intro">
+      <!-- Ultra-Minimal Title + Surprise Me Trigger -->
+      <header class="lbw-intro lbw-intro-flex">
         <h1 class="lbw-title">Create Your Own Lunch Box</h1>
+        <button type="button" class="lbw-dice-btn" id="lbwSurpriseBtn" aria-label="Fill lunch box randomly">
+          <span class="lbw-dice-icon" aria-hidden="true">⚄</span>
+          <span>Surprise Me</span>
+        </button>
       </header>
+
+      <!-- Live Interactive Visual Bento Tray (Game-like centerpiece) -->
+      <section class="lbw-tray-wrap" aria-label="Live lunch box tray preview">
+        <div class="lbw-tray-hud">
+          <div class="lbw-tray-status">
+            <span class="lbw-rank-chip" id="lbwRankChip">Empty Tray</span>
+            <span class="lbw-slot-tally" id="lbwSlotTally">0 / 5 filled</span>
+          </div>
+          <div class="lbw-xp-bar" aria-hidden="true">
+            <div class="lbw-xp-fill" id="lbwXpFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="lbw-tray" id="lbwTray" data-tray-size="medium">
+          <!-- Rendered dynamically: real dish photo compartments -->
+          <div class="lbw-confetti-layer" id="lbwConfettiLayer" aria-hidden="true"></div>
+        </div>
+      </section>
 
       <!-- Minimal Horizontal Stepper Bar -->
       <nav class="lbw-stepper" aria-label="Lunch box builder steps">

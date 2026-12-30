@@ -7604,6 +7604,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // DOM References
+    const trayEl = document.getElementById('lbwTray');
+    const rankChipEl = document.getElementById('lbwRankChip');
+    const slotTallyEl = document.getElementById('lbwSlotTally');
+    const xpFillEl = document.getElementById('lbwXpFill');
+    const surpriseBtn = document.getElementById('lbwSurpriseBtn');
     const stepperList = document.getElementById('lbwStepperList');
     const progressFill = document.getElementById('lbwProgressFill');
     const stepperMobileLabel = document.getElementById('lbwStepperMobileLabel');
@@ -8049,16 +8054,162 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    let wasBoxComplete = false;
+
+    function triggerConfetti() {
+      const layer = document.getElementById('lbwConfettiLayer');
+      if (!layer) return;
+      const colors = ['#3a4736', '#6e8467', '#a7b2a3', '#c8a96e', '#e7dec9', '#2f6b3d'];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'lbw-confetti-piece';
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+        const dist = 70 + Math.random() * 145;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+        piece.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist - 40)}px`);
+        piece.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 540)}deg`);
+        piece.style.borderRadius = i % 3 === 0 ? '50%' : '2px';
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 920);
+      }
+    }
+
+    function renderTray(popCatKey = '') {
+      if (!trayEl) return;
+      const { sizeCfg, filledCoreSlots, totalCoreSlots } = computeTotals();
+      const pct = totalCoreSlots > 0 ? Math.min(100, Math.round((filledCoreSlots / totalCoreSlots) * 100)) : 0;
+      const isComplete = totalCoreSlots > 0 && filledCoreSlots >= totalCoreSlots;
+
+      if (xpFillEl) xpFillEl.style.width = `${pct}%`;
+      if (slotTallyEl) slotTallyEl.textContent = `${filledCoreSlots} / ${totalCoreSlots} filled`;
+
+      if (rankChipEl) {
+        let rank = 'Empty Tray';
+        if (isComplete) rank = 'Box Complete ★';
+        else if (pct >= 70) rank = 'Almost Ready';
+        else if (pct >= 40) rank = 'Halfway There';
+        else if (filledCoreSlots > 0) rank = 'Getting Started';
+        rankChipEl.textContent = rank;
+        rankChipEl.classList.toggle('is-complete', isComplete);
+      }
+
+      trayEl.setAttribute('data-tray-size', sizeCfg.id);
+      trayEl.classList.toggle('is-complete', isComplete);
+
+      if (isComplete && !wasBoxComplete) {
+        triggerConfetti();
+      }
+      wasBoxComplete = isComplete;
+
+      // Active step's categories pulse on the tray so user knows what to fill next
+      const activeCats = (LB_STEPS[state.stepIndex] && LB_STEPS[state.stepIndex].cats) || [];
+
+      // Show every compartment included in the chosen size + any optional category that has selections
+      const trayCats = LB_CATEGORIES.filter(cat => (sizeCfg.allowances[cat.key] || 0) > 0 || (state.selections[cat.key] || []).length > 0);
+
+      const confettiLayerHtml = '<div class="lbw-confetti-layer" id="lbwConfettiLayer" aria-hidden="true"></div>';
+      trayEl.innerHTML = trayCats.map(cat => {
+        const allowance = sizeCfg.allowances[cat.key] || 0;
+        const ids = state.selections[cat.key] || [];
+        const isFilled = ids.length > 0;
+        const isTarget = activeCats.includes(cat.key);
+        const isPop = popCatKey === cat.key;
+        const primaryItem = isFilled ? getItemById(ids[0]) : null;
+        const extraCount = ids.length > 1 ? ids.length - 1 : 0;
+
+        if (primaryItem) {
+          return `
+            <div class="lbw-compartment is-filled ${isTarget ? 'is-target' : ''} ${isPop ? 'is-pop' : ''}" data-tray-jump="${cat.key}" role="button" tabindex="0" aria-label="${cat.shortTitle}: ${primaryItem.name}">
+              <button type="button" class="lbw-comp-remove" data-tray-remove="${primaryItem.id}" aria-label="Remove ${primaryItem.name}">✕</button>
+              ${extraCount > 0 ? `<span class="lbw-comp-badge">+${extraCount}</span>` : (ids.length < allowance ? `<span class="lbw-comp-badge">${ids.length}/${allowance}</span>` : '')}
+              <img src="${primaryItem.image}" alt="" class="lbw-comp-img">
+              <span class="lbw-comp-val">${primaryItem.name}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <button type="button" class="lbw-compartment ${isTarget ? 'is-target' : ''}" data-tray-jump="${cat.key}" aria-label="Choose ${cat.shortTitle}">
+            <span class="lbw-comp-plus" aria-hidden="true">+</span>
+            <span class="lbw-comp-label">${cat.shortTitle}</span>
+            <span class="lbw-comp-val">${allowance > 1 ? `0/${allowance}` : 'Tap to pick'}</span>
+          </button>
+        `;
+      }).join('') + confettiLayerHtml;
+
+      trayEl.querySelectorAll('[data-tray-jump]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-tray-remove]')) return;
+          const catKey = el.getAttribute('data-tray-jump');
+          goToStep(getStepIndexForCategory(catKey), false);
+        });
+      });
+
+      trayEl.querySelectorAll('[data-tray-remove]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleItem(btn.getAttribute('data-tray-remove'));
+        });
+      });
+    }
+
+    function pickRandom(items, count) {
+      const pool = [...items];
+      const out = [];
+      while (out.length < count && pool.length > 0) {
+        const i = Math.floor(Math.random() * pool.length);
+        out.push(pool.splice(i, 1)[0].id);
+      }
+      return out;
+    }
+
+    function surpriseMe() {
+      const sizeCfg = getSizeConfig();
+      if (surpriseBtn) {
+        surpriseBtn.classList.remove('is-rolling');
+        void surpriseBtn.offsetWidth;
+        surpriseBtn.classList.add('is-rolling');
+        setTimeout(() => surpriseBtn.classList.remove('is-rolling'), 520);
+      }
+
+      // Reset selections, then fill slot by slot in a snappy playful cascade
+      Object.keys(state.selections).forEach(k => { state.selections[k] = []; });
+      wasBoxComplete = false;
+
+      const plan = LB_CATEGORIES.map(cat => {
+        const count = sizeCfg.allowances[cat.key] || 0;
+        if (count === 0) return null;
+        const pool = LB_ITEMS.filter(i => i.category === cat.key);
+        return { key: cat.key, ids: pickRandom(pool, count) };
+      }).filter(Boolean);
+
+      plan.forEach((step, idx) => {
+        setTimeout(() => {
+          state.selections[step.key] = step.ids;
+          renderTray(step.key);
+          renderStepper();
+          renderStageBody(LB_STEPS[state.stepIndex]);
+          renderDock();
+          renderSummaryDrawer();
+        }, idx * 85);
+      });
+
+      showToast(`Surprise ${sizeCfg.name} box built!`);
+    }
+
     function toggleItem(itemId) {
       const item = getItemById(itemId);
       if (!item) return;
       const list = state.selections[item.category];
       const idx = list.indexOf(itemId);
-      if (idx > -1) {
+      const isAdding = idx === -1;
+      if (!isAdding) {
         list.splice(idx, 1);
       } else {
         list.push(itemId);
       }
+      renderTray(isAdding ? item.category : '');
       renderStepper();
       renderStageBody(LB_STEPS[state.stepIndex]);
       renderDock();
@@ -8066,14 +8217,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderDock() {
-      const { sizeCfg, grandTotal, totalItemsCount } = computeTotals();
+      const { sizeCfg, grandTotal, totalItemsCount, filledCoreSlots, totalCoreSlots } = computeTotals();
       if (dockSizeEl) dockSizeEl.textContent = `${sizeCfg.name} Box`;
       if (dockCountEl) dockCountEl.textContent = `${totalItemsCount} ${totalItemsCount === 1 ? 'item' : 'items'}`;
       if (dockTotalEl) dockTotalEl.textContent = `$${grandTotal.toFixed(2)}`;
 
       if (backBtn) backBtn.disabled = state.stepIndex === 0;
 
+      const step = LB_STEPS[state.stepIndex];
       const isLast = state.stepIndex === LB_STEPS.length - 1;
+      const isComplete = totalCoreSlots > 0 && filledCoreSlots >= totalCoreSlots;
+      const currentStepReady = step.key === 'size'
+        ? false
+        : (step.cats && step.cats.some(k => (state.selections[k] || []).length >= (sizeCfg.allowances[k] || 0) && (sizeCfg.allowances[k] || 0) > 0));
+
+      if (nextBtn) {
+        nextBtn.classList.toggle('is-ready', isLast ? isComplete : currentStepReady);
+      }
       if (nextBtnLabel) {
         nextBtnLabel.textContent = isLast
           ? `Add to Bag · $${grandTotal.toFixed(2)}`
@@ -8231,12 +8391,14 @@ document.addEventListener('DOMContentLoaded', () => {
       state.label = '';
       state.notes = '';
       state.dietFilter = '';
+      wasBoxComplete = false;
       renderAll();
       if (showMsg) showToast('Lunch box cleared.');
     }
 
     function renderAll() {
       const step = LB_STEPS[state.stepIndex];
+      renderTray('');
       renderStepper();
       renderStageHeader(step);
       renderStageBody(step);
@@ -8245,6 +8407,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Event bindings
+    surpriseBtn?.addEventListener('click', surpriseMe);
     backBtn?.addEventListener('click', () => {
       if (state.stepIndex > 0) goToStep(state.stepIndex - 1, true);
     });
