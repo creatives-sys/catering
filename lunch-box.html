@@ -2,19 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Your Own Lunch Box — Frank &amp; Harri Patisserie Kew · Melbourne</title>
-  <meta name="description" content="Build your bespoke Frank & Harri lunch box in Small, Medium, or Large. Choose your base, proteins, seasonal salads, dressings, sides, sweets, and drinks.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lunch Box Builder — Frank &amp; Harri Patisserie Kew · Melbourne</title>
+  <meta name="description" content="Build your custom Frank & Harri lunch box — Small, Medium, or Large. Choose proteins, salads, bases, dressings, sides, sweets, and drinks.">
 
-  <!-- Modern Clean Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Master Stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-page="lunch-box">
+<body class="posy-page-body" data-page="lunch-box">
 
   <!-- Top Announcement Ribbon -->
   <div class="top-brand-bar">
@@ -28,7 +25,7 @@
     </div>
   </div>
 
-  <!-- Luxury Header -->
+  <!-- Frank & Harri Luxury Navbar -->
   <header class="ph-header" id="siteHeader">
     <div class="ph-main-bar">
       <div class="ph-main-container">
@@ -130,7 +127,7 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer Backdrop & Drawer -->
+  <!-- Mobile Slide-Out Navigation Drawer -->
   <div class="ph-drawer-backdrop" id="phNavBackdrop" aria-hidden="true"></div>
   <aside class="ph-nav-drawer" id="phNavDrawer" aria-label="Boutique Navigation Drawer" aria-hidden="true">
     <div class="ph-nav-drawer-header">
@@ -144,36 +141,28 @@
     <div class="ph-nav-drawer-body">
       <nav class="ph-drawer-nav-list" aria-label="Expanded Menu">
         <a href="index.html#catalogSection" class="ph-drawer-nav-item" data-drawer-link>
-          <span class="ph-nav-num">01</span>
-          <span class="ph-nav-text">All Collections</span>
+          <span class="ph-nav-num">01</span><span class="ph-nav-text">All Collections</span>
         </a>
         <a href="bestsellers.html" class="ph-drawer-nav-item" data-drawer-link>
-          <span class="ph-nav-num">02</span>
-          <span class="ph-nav-text">Best Sellers ★</span>
+          <span class="ph-nav-num">02</span><span class="ph-nav-text">Best Sellers ★</span>
         </a>
         <a href="birthday-cakes.html" class="ph-drawer-nav-item" data-drawer-link>
-          <span class="ph-nav-num">03</span>
-          <span class="ph-nav-text">Birthday Cakes</span>
+          <span class="ph-nav-num">03</span><span class="ph-nav-text">Birthday Cakes</span>
         </a>
         <a href="gluten-free.html" class="ph-drawer-nav-item" data-drawer-link>
-          <span class="ph-nav-num">04</span>
-          <span class="ph-nav-text">Gluten-Free Atelier</span>
+          <span class="ph-nav-num">04</span><span class="ph-nav-text">Gluten-Free Atelier</span>
         </a>
         <a href="tarts-pastries.html" class="ph-drawer-nav-item" data-drawer-link>
-          <span class="ph-nav-num">05</span>
-          <span class="ph-nav-text">Tarts &amp; Pastries</span>
+          <span class="ph-nav-num">05</span><span class="ph-nav-text">Tarts &amp; Pastries</span>
         </a>
         <a href="catering-2.html" class="ph-drawer-nav-item" data-drawer-link>
-          <span class="ph-nav-num">06</span>
-          <span class="ph-nav-text">Catering &amp; Banquets</span>
+          <span class="ph-nav-num">06</span><span class="ph-nav-text">Catering &amp; Banquets</span>
         </a>
         <a href="lunch-box.html" class="ph-drawer-nav-item active" data-drawer-link>
-          <span class="ph-nav-num">07</span>
-          <span class="ph-nav-text">Create Your Own Lunch Box</span>
+          <span class="ph-nav-num">07</span><span class="ph-nav-text">Build Your Lunch Box</span>
         </a>
         <a href="sales-department.html" class="ph-drawer-nav-item" data-drawer-link>
-          <span class="ph-nav-num">08</span>
-          <span class="ph-nav-text">Sales Department</span>
+          <span class="ph-nav-num">08</span><span class="ph-nav-text">Sales Department</span>
         </a>
       </nav>
 
@@ -185,141 +174,125 @@
     </div>
   </aside>
 
-  <!-- Minimal Editorial Intro + Step-by-Step Lunch Box Wizard -->
-  <main class="lbw-main" id="lunchBoxStudio">
-    <div class="lbw-container">
+  <!-- ======================================================================
+       EMBEDDED INTERACTIVE LUNCH BOX STUDIO (Inside Website Navbar + Footer)
+       ====================================================================== -->
+  <section class="posy-app posy-embedded" id="posyStudio" aria-label="Build your custom lunch box">
 
-      <!-- Ultra-Minimal Title + Surprise Me Trigger -->
-      <header class="lbw-intro lbw-intro-flex">
-        <h1 class="lbw-title">Create Your Own Lunch Box</h1>
-        <button type="button" class="lbw-dice-btn" id="lbwSurpriseBtn" aria-label="Fill lunch box randomly">
-          <span class="lbw-dice-icon" aria-hidden="true">⚄</span>
-          <span>Surprise Me</span>
-        </button>
-      </header>
+    <!-- Live Interactive Bento Box Canvas -->
+    <div class="posy-canvas" id="posyCanvas">
+      <div class="posy-sunray" aria-hidden="true"></div>
 
-      <!-- Live Interactive Visual Bento Tray (Game-like centerpiece) -->
-      <section class="lbw-tray-wrap" aria-label="Live lunch box tray preview">
-        <div class="lbw-tray-hud">
-          <div class="lbw-tray-status">
-            <span class="lbw-rank-chip" id="lbwRankChip">Empty Tray</span>
-            <span class="lbw-slot-tally" id="lbwSlotTally">0 / 5 filled</span>
-          </div>
-          <div class="lbw-xp-bar" aria-hidden="true">
-            <div class="lbw-xp-fill" id="lbwXpFill" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <div class="lbw-tray" id="lbwTray" data-tray-size="medium">
-          <!-- Rendered dynamically: real dish photo compartments -->
-          <div class="lbw-confetti-layer" id="lbwConfettiLayer" aria-hidden="true"></div>
-        </div>
-      </section>
-
-      <!-- Minimal Horizontal Stepper Bar -->
-      <nav class="lbw-stepper" aria-label="Lunch box builder steps">
-        <div class="lbw-stepper-track">
-          <div class="lbw-stepper-fill" id="lbwProgressFill" style="width: 0%;"></div>
-        </div>
-        <ol class="lbw-stepper-list" id="lbwStepperList">
-          <!-- Rendered dynamically by initLunchBoxBuilder() -->
-        </ol>
-        <div class="lbw-stepper-mobile-label" id="lbwStepperMobileLabel">Step 1 of 7 · Size</div>
-      </nav>
-
-      <!-- Active Step Stage (Only 1 focused step visible at a time) -->
-      <section class="lbw-stage" id="lbwStage" aria-live="polite">
-        <div class="lbw-stage-header" id="lbwStageHeader">
-          <!-- Dynamic Step Kicker, Title, Subtitle, Allowance & Dietary Filter -->
-        </div>
-        <div class="lbw-stage-body" id="lbwStageBody">
-          <!-- Dynamic Step Content -->
-        </div>
-      </section>
-
-    </div>
-
-    <!-- Minimal Sticky Bottom Action Dock -->
-    <div class="lbw-dock" id="lbwDock" role="region" aria-label="Wizard navigation and live total">
-      <div class="lbw-dock-inner">
-        <button type="button" class="lbw-dock-back" id="lbwBackBtn">
-          <span aria-hidden="true">←</span>
-          <span>Back</span>
-        </button>
-
-        <button type="button" class="lbw-dock-summary-trigger" id="lbwSummaryToggleBtn" aria-label="Preview your lunch box selections">
-          <span class="lbw-dock-size" id="lbwDockSize">Medium Box</span>
-          <span class="lbw-dock-dot">·</span>
-          <span class="lbw-dock-count" id="lbwDockCount">0 items</span>
-          <span class="lbw-dock-dot">·</span>
-          <strong class="lbw-dock-total" id="lbwDockTotal">$23.90</strong>
-          <span class="lbw-dock-caret" aria-hidden="true">⌃</span>
-        </button>
-
-        <button type="button" class="lbw-dock-next" id="lbwNextBtn">
-          <span id="lbwNextBtnLabel">Continue to Base</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    </div>
-  </main>
-
-  <!-- Minimal Slide-Over Summary Drawer (Optional quick peek anytime) -->
-  <div class="lb-summary-backdrop" id="lbSummaryBackdrop"></div>
-  <aside class="lb-summary-card lbw-drawer" id="lbSummaryCard" aria-label="Your custom lunch box summary">
-    <div class="lb-summary-header">
-      <div>
-        <h3 class="lb-summary-title">Your Lunch Box</h3>
-        <span class="lb-summary-size-badge" id="lbSummarySizeBadge" style="margin-top: 6px;">Medium Box</span>
-      </div>
-      <button type="button" class="lb-summary-close-btn" id="lbSummaryCloseBtn" aria-label="Close summary" style="display: inline-flex;">✕</button>
-    </div>
-
-    <div class="lb-summary-progress-wrap">
-      <div class="lb-summary-progress-top">
-        <span id="lbSummaryProgressText"><strong>0</strong> of 6 included slots filled</span>
-        <strong id="lbSummaryProgressPct">0%</strong>
-      </div>
-      <div class="lb-summary-progress-bar">
-        <div class="lb-summary-progress-fill" id="lbSummaryProgressFill" style="width: 0%;"></div>
-      </div>
-    </div>
-
-    <div class="lb-summary-slots" id="lbSummarySlots">
-      <!-- Rendered dynamically -->
-    </div>
-
-    <div class="lb-price-breakdown">
-      <div class="lb-price-row">
-        <span>Base box</span>
-        <span id="lbBasePrice">$23.90</span>
-      </div>
-      <div class="lb-price-row" id="lbUpgradesRow" style="display: none;">
-        <span>Upgrades &amp; extras</span>
-        <span id="lbUpgradesPrice">+$0.00</span>
-      </div>
-      <div class="lb-price-row" id="lbCutleryRow" style="display: none;">
-        <span>Eco cutlery set</span>
-        <span id="lbCutleryPrice">+$1.00</span>
-      </div>
-      <div class="lb-price-row is-total">
-        <span>Total (<span id="lbDrawerQtyLabel">1 box</span>)</span>
-        <span id="lbGrandTotal">$23.90</span>
-      </div>
-    </div>
-
-    <div class="lb-summary-actions">
-      <button type="button" class="lb-add-bag-btn" id="lbDrawerReviewBtn">
-        <span>Review &amp; Checkout →</span>
+      <!-- Floating Top-Right Surprise Pill -->
+      <button type="button" class="posy-pill-btn posy-surprise-float" id="posySurpriseBtn">
+        <span>Surprise</span>
       </button>
-      <button type="button" class="lb-secondary-btn" id="lbResetBtn" style="width: 100%;">Clear Selections</button>
+
+      <!-- Centerpiece Overhead Bento Lunch Box -->
+      <div class="posy-stage-center">
+        <div class="posy-box-wrap" id="posyBoxWrap" data-size="medium">
+          <div class="posy-box-rim">
+            <div class="posy-box-inner" id="posyBoxVisual">
+              <!-- Populated live with real dish photos & compartment animations -->
+            </div>
+          </div>
+          <div class="posy-confetti-layer" id="posyConfettiLayer" aria-hidden="true"></div>
+        </div>
+        <div class="posy-canvas-pill" id="posyCanvasPill">Medium Box · 0 / 5</div>
+      </div>
+
+      <!-- Floating Left Control: Shuffle -->
+      <button type="button" class="posy-float-btn posy-float-left" id="posyShuffleBtn" aria-label="Shuffle lunch box" title="Shuffle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+      </button>
+
+      <!-- Floating Right Controls: Undo / Redo -->
+      <div class="posy-float-right">
+        <button type="button" class="posy-float-btn" id="posyUndoBtn" aria-label="Undo last change" title="Undo" disabled>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 14 4 9 9 4"></polyline>
+            <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+          </svg>
+        </button>
+        <button type="button" class="posy-float-btn" id="posyRedoBtn" aria-label="Redo last change" title="Redo" disabled>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 14 20 9 15 4"></polyline>
+            <path d="M4 20v-7a4 4 0 0 1 4-4h12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Crisp Rounded Selector Sheet -->
+    <div class="posy-sheet" id="posySheet" aria-label="Choose lunch box ingredients">
+      <div class="posy-sheet-inner">
+
+        <!-- Capsule Segmented Tabs -->
+        <div class="posy-tabs-scroll">
+          <div class="posy-tabs" id="posyTabs" role="tablist" aria-label="Ingredient categories">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Horizontal Minimal Square Tile Carousel -->
+        <div class="posy-tiles-row" id="posyTiles" role="tabpanel">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Action Bar -->
+        <div class="posy-footer">
+          <div class="posy-price-col">
+            <div class="posy-total" id="posyTotal">$23.90</div>
+            <div class="posy-meta" id="posyMeta">Medium · 0 items</div>
+          </div>
+          <button type="button" class="posy-primary-btn" id="posyViewBagBtn">
+            View box
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Slide-Up "Your box" Summary Sheet -->
+  <div class="posy-bag-backdrop" id="posyBagBackdrop"></div>
+  <aside class="posy-bag-sheet" id="posyBagSheet" role="dialog" aria-modal="true" aria-label="Your lunch box summary">
+    <div class="posy-bag-handle" aria-hidden="true"></div>
+
+    <div class="posy-bag-header">
+      <h2 class="posy-bag-title">Your box</h2>
+      <button type="button" class="posy-bag-close" id="posyBagCloseBtn" aria-label="Close">✕</button>
+    </div>
+
+    <div class="posy-bag-list" id="posyBagList">
+      <!-- Populated live -->
+    </div>
+
+    <div class="posy-bag-note-wrap">
+      <input type="text" id="posyNoteInput" class="posy-bag-note-input" maxlength="80" placeholder="Add name or dietary note (optional)">
+    </div>
+
+    <div class="posy-bag-footer">
+      <div class="posy-bag-subtotal-row">
+        <span id="posyBagSubtotalLabel">Subtotal (0 items)</span>
+        <strong id="posyBagSubtotal">$23.90</strong>
+      </div>
+      <button type="button" class="posy-primary-btn posy-bag-cta" id="posyAddToBagBtn">
+        Add to shopping bag
+      </button>
     </div>
   </aside>
 
-  <!-- Global Modals Backdrop -->
+  <!-- Global Modals Backdrop & Frank & Harri Shopping Bag Drawer -->
   <div class="modal-backdrop" id="modalBackdrop"></div>
 
-  <!-- Slide-Out Shopping Bag Drawer -->
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
     <div class="drawer-header">
       <h3 class="drawer-title">Shopping Bag <span id="cartDrawerCount">(0)</span></h3>
@@ -359,161 +332,67 @@
         </div>
         <button type="button" class="checkout-journey-close" id="journeyCloseBtn" aria-label="Close reservation">✕</button>
       </div>
-
       <div class="journey-stepper">
         <div class="journey-stepper-line"></div>
-        <div class="journey-step-item active" data-step="1" id="stepIndicator1">
-          <span class="journey-step-num">1</span>
-          <span>Occasion</span>
-        </div>
-        <div class="journey-step-item" data-step="2" id="stepIndicator2">
-          <span class="journey-step-num">2</span>
-          <span>Fulfillment</span>
-        </div>
-        <div class="journey-step-item" data-step="3" id="stepIndicator3">
-          <span class="journey-step-num">3</span>
-          <span>Gift Note</span>
-        </div>
-        <div class="journey-step-item" data-step="4" id="stepIndicator4">
-          <span class="journey-step-num">4</span>
-          <span>Confirm</span>
-        </div>
+        <div class="journey-step-item active" data-step="1" id="stepIndicator1"><span class="journey-step-num">1</span><span>Occasion</span></div>
+        <div class="journey-step-item" data-step="2" id="stepIndicator2"><span class="journey-step-num">2</span><span>Fulfillment</span></div>
+        <div class="journey-step-item" data-step="3" id="stepIndicator3"><span class="journey-step-num">3</span><span>Gift Note</span></div>
+        <div class="journey-step-item" data-step="4" id="stepIndicator4"><span class="journey-step-num">4</span><span>Confirm</span></div>
       </div>
-
       <div class="checkout-journey-body">
         <div class="journey-panel active" id="journeyPanel1">
           <h3 class="journey-section-title">What are we preparing for?</h3>
-          <p class="journey-section-subtitle">Let our Kew kitchen team know your occasion and contact details.</p>
-
           <div class="journey-occasion-grid" id="journeyOccasionGrid">
-            <button type="button" class="journey-occasion-btn active" data-occasion="Corporate / Event">
-              <span class="journey-occasion-icon">🏢</span>
-              <span class="journey-occasion-name">Corporate</span>
-            </button>
-            <button type="button" class="journey-occasion-btn" data-occasion="Birthday">
-              <span class="journey-occasion-icon">🎂</span>
-              <span class="journey-occasion-name">Birthday</span>
-            </button>
-            <button type="button" class="journey-occasion-btn" data-occasion="Dinner Party / Gathering">
-              <span class="journey-occasion-icon">🍽️</span>
-              <span class="journey-occasion-name">Gathering</span>
-            </button>
-            <button type="button" class="journey-occasion-btn" data-occasion="Milestone / Baby">
-              <span class="journey-occasion-icon">🎉</span>
-              <span class="journey-occasion-name">Milestone</span>
-            </button>
+            <button type="button" class="journey-occasion-btn active" data-occasion="Corporate / Event"><span class="journey-occasion-icon">🏢</span><span class="journey-occasion-name">Corporate</span></button>
+            <button type="button" class="journey-occasion-btn" data-occasion="Birthday"><span class="journey-occasion-icon">🎂</span><span class="journey-occasion-name">Birthday</span></button>
+            <button type="button" class="journey-occasion-btn" data-occasion="Dinner Party / Gathering"><span class="journey-occasion-icon">🍽️</span><span class="journey-occasion-name">Gathering</span></button>
+            <button type="button" class="journey-occasion-btn" data-occasion="Milestone / Baby"><span class="journey-occasion-icon">🎉</span><span class="journey-occasion-name">Milestone</span></button>
           </div>
-
           <div class="journey-form-row">
-            <div>
-              <label class="journey-label" for="journeyFirstName">First Name *</label>
-              <input type="text" id="journeyFirstName" class="journey-input" required placeholder="Claire">
-            </div>
-            <div>
-              <label class="journey-label" for="journeyLastName">Last Name *</label>
-              <input type="text" id="journeyLastName" class="journey-input" required placeholder="Delacour">
-            </div>
+            <div><label class="journey-label" for="journeyFirstName">First Name *</label><input type="text" id="journeyFirstName" class="journey-input" required placeholder="Claire"></div>
+            <div><label class="journey-label" for="journeyLastName">Last Name *</label><input type="text" id="journeyLastName" class="journey-input" required placeholder="Delacour"></div>
           </div>
-
           <div class="journey-form-row">
-            <div>
-              <label class="journey-label" for="journeyEmail">Email Address *</label>
-              <input type="email" id="journeyEmail" class="journey-input" required placeholder="claire@example.com">
-            </div>
-            <div>
-              <label class="journey-label" for="journeyPhone">Australian Mobile *</label>
-              <input type="tel" id="journeyPhone" class="journey-input" required placeholder="0400 123 456">
-            </div>
+            <div><label class="journey-label" for="journeyEmail">Email *</label><input type="email" id="journeyEmail" class="journey-input" required placeholder="claire@example.com"></div>
+            <div><label class="journey-label" for="journeyPhone">Mobile *</label><input type="tel" id="journeyPhone" class="journey-input" required placeholder="0400 123 456"></div>
           </div>
         </div>
-
         <div class="journey-panel" id="journeyPanel2">
-          <h3 class="journey-section-title">How would you like to receive your order?</h3>
-          <p class="journey-section-subtitle">Collect fresh from Kew or choose chilled Melbourne metro courier transit.</p>
-
+          <h3 class="journey-section-title">Fulfillment</h3>
           <div class="journey-fulfillment-cards">
-            <button type="button" class="journey-method-card active" id="journeyMethodCardPickup">
-              <div class="journey-method-title">
-                <span>Boutique Pickup</span>
-                <span style="color: #3b6b47;">Free</span>
-              </div>
-              <div class="journey-method-sub">259 High Street, Kew VIC. Ready fresh from our kitchen.</div>
-            </button>
-            <button type="button" class="journey-method-card" id="journeyMethodCardDelivery">
-              <div class="journey-method-title">
-                <span>Melbourne Metro Courier</span>
-                <span id="journeyDeliveryFeeLabel">$15.00</span>
-              </div>
-              <div class="journey-method-sub">Refrigerated van dispatch across Melbourne metro. Free over $150.</div>
-            </button>
+            <button type="button" class="journey-method-card active" id="journeyMethodCardPickup"><div class="journey-method-title"><span>Boutique Pickup</span><span style="color: #3b6b47;">Free</span></div><div class="journey-method-sub">259 High Street, Kew VIC.</div></button>
+            <button type="button" class="journey-method-card" id="journeyMethodCardDelivery"><div class="journey-method-title"><span>Melbourne Courier</span><span id="journeyDeliveryFeeLabel">$15.00</span></div><div class="journey-method-sub">Free over $150.</div></button>
           </div>
-
           <div id="journeyPickupDetailsBox" class="journey-pickup-info-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <div class="journey-pickup-text">
-              <strong>Frank &amp; Harri Boutique Pâtisserie</strong>
-              259 High Street, Kew VIC 3101 · Tue–Sat 7:30am – 3:30pm
-            </div>
+            <div class="journey-pickup-text"><strong>Frank &amp; Harri</strong> · 259 High St, Kew VIC 3101</div>
           </div>
-
           <div id="journeyDeliveryAddressBox" style="display: none;">
-            <div class="journey-form-group">
-              <label class="journey-label" for="journeyStreetAddress">Street Address *</label>
-              <input type="text" id="journeyStreetAddress" class="journey-input" placeholder="e.g. 42 Cotham Road">
-            </div>
+            <div class="journey-form-group"><label class="journey-label" for="journeyStreetAddress">Street Address *</label><input type="text" id="journeyStreetAddress" class="journey-input" placeholder="42 Cotham Road"></div>
             <div class="journey-form-row">
-              <div>
-                <label class="journey-label" for="journeySuburb">Suburb *</label>
-                <input type="text" id="journeySuburb" class="journey-input" placeholder="e.g. Kew">
-              </div>
-              <div>
-                <label class="journey-label" for="journeyPostcode">Postcode *</label>
-                <input type="text" id="journeyPostcode" class="journey-input" placeholder="e.g. 3101">
-              </div>
+              <div><label class="journey-label" for="journeySuburb">Suburb *</label><input type="text" id="journeySuburb" class="journey-input" placeholder="Kew"></div>
+              <div><label class="journey-label" for="journeyPostcode">Postcode *</label><input type="text" id="journeyPostcode" class="journey-input" placeholder="3101"></div>
             </div>
           </div>
         </div>
-
         <div class="journey-panel" id="journeyPanel3">
-          <h3 class="journey-section-title">Complimentary Card &amp; Kitchen Note</h3>
-          <div class="journey-card-preview">
-            <div class="journey-card-seal">FRANK &amp; HARRI · ATELIER KEW</div>
-            <div class="journey-card-content" id="journeyLiveCardText">Freshly handcrafted for your table in Kew, Melbourne.</div>
-          </div>
-          <div class="journey-form-group">
-            <label class="journey-label" for="journeyGiftNoteInput">Optional Card Message</label>
-            <textarea id="journeyGiftNoteInput" class="journey-textarea" maxlength="140" placeholder="Write a message for the recipient or team..."></textarea>
-          </div>
-          <div class="journey-form-group">
-            <label class="journey-label" for="journeyBakersNote">Delivery / Dietary Handling Notes</label>
-            <input type="text" id="journeyBakersNote" class="journey-input" placeholder="e.g. Label GF boxes separately">
-          </div>
+          <h3 class="journey-section-title">Note</h3>
+          <div class="journey-card-preview"><div class="journey-card-seal">FRANK &amp; HARRI</div><div class="journey-card-content" id="journeyLiveCardText">Freshly handcrafted in Kew.</div></div>
+          <div class="journey-form-group"><label class="journey-label" for="journeyGiftNoteInput">Message</label><textarea id="journeyGiftNoteInput" class="journey-textarea" maxlength="140"></textarea></div>
+          <div class="journey-form-group"><label class="journey-label" for="journeyBakersNote">Dietary Notes</label><input type="text" id="journeyBakersNote" class="journey-input"></div>
         </div>
-
         <div class="journey-panel" id="journeyPanel4">
-          <h3 class="journey-section-title">Review &amp; Confirm Order</h3>
+          <h3 class="journey-section-title">Confirm</h3>
           <div class="journey-review-list" id="journeyReviewItemsList"></div>
-          <div style="margin-bottom: 1.25rem;">
-            <label class="journey-label">Select Payment Method</label>
-            <div class="journey-payment-methods">
-              <button type="button" class="journey-pay-btn active" data-pay="card">💳 Credit Card</button>
-              <button type="button" class="journey-pay-btn" data-pay="applepay"> Apple Pay</button>
-              <button type="button" class="journey-pay-btn" data-pay="shoppay">⚡ Shop Pay</button>
-            </div>
-          </div>
-          <div class="journey-security-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            <span>256-Bit SSL Encrypted · 100% Melbourne Artisan Freshness Guarantee</span>
+          <div class="journey-payment-methods">
+            <button type="button" class="journey-pay-btn active" data-pay="card">💳 Card</button>
+            <button type="button" class="journey-pay-btn" data-pay="applepay"> Apple Pay</button>
+            <button type="button" class="journey-pay-btn" data-pay="shoppay">⚡ Shop Pay</button>
           </div>
         </div>
       </div>
-
       <div class="checkout-journey-footer">
-        <button type="button" class="journey-btn-back" id="journeyBtnBack" style="visibility: hidden;">← Previous</button>
-        <button type="button" class="journey-btn-next" id="journeyBtnNext">
-          <span>Continue to Fulfillment</span>
-          <span>→</span>
-        </button>
+        <button type="button" class="journey-btn-back" id="journeyBtnBack" style="visibility: hidden;">← Back</button>
+        <button type="button" class="journey-btn-next" id="journeyBtnNext"><span>Continue</span><span>→</span></button>
       </div>
     </div>
   </div>
@@ -524,11 +403,8 @@
     <div class="checkout-journey-dialog order-confirm-dialog">
       <div class="order-confirm-header">
         <div class="order-confirm-icon-wrap">✓</div>
-        <span class="checkout-journey-brand-eyebrow">FRANK &amp; HARRI · ATELIER KEW</span>
-        <h2 class="order-confirm-title">Lunch Box Order Reserved!</h2>
-        <p style="font-size: 0.86rem; color: var(--fh-charcoal-muted); margin: 0;">
-          Your custom lunch boxes are scheduled in our Kew kitchen.
-        </p>
+        <span class="checkout-journey-brand-eyebrow">FRANK &amp; HARRI</span>
+        <h2 class="order-confirm-title">Order Reserved!</h2>
       </div>
       <div style="padding: 1rem 1.5rem 1.5rem;">
         <button type="button" class="btn-primary" id="orderConfirmDoneBtn" style="width: 100%; justify-content: center;">Done</button>
@@ -543,61 +419,37 @@
       <div class="catering-modal-header">
         <span class="catering-kicker">KEW ATELIER CONCIERGE</span>
         <h3 class="catering-modal-title">Event Catering &amp; Grazing Enquiry</h3>
-        <p class="catering-modal-desc">Planning 20+ custom lunch boxes for a corporate team? Let us help coordinate dietary lists and delivery.</p>
       </div>
       <form class="catering-form" id="cateringInquiryForm">
         <div class="form-row">
-          <div class="form-group">
-            <label for="catName">Your Name *</label>
-            <input type="text" id="catName" class="custom-input" required placeholder="Claire Delacour">
-          </div>
-          <div class="form-group">
-            <label for="catEmail">Email Address *</label>
-            <input type="email" id="catEmail" class="custom-input" required placeholder="claire@event.com">
-          </div>
+          <div class="form-group"><label for="catName">Your Name *</label><input type="text" id="catName" class="custom-input" required placeholder="Claire Delacour"></div>
+          <div class="form-group"><label for="catEmail">Email Address *</label><input type="email" id="catEmail" class="custom-input" required placeholder="claire@event.com"></div>
         </div>
         <div class="form-row">
-          <div class="form-group">
-            <label for="catDate">Event Date *</label>
-            <input type="date" id="catDate" class="custom-input" required>
-          </div>
-          <div class="form-group">
-            <label for="catGuests">Estimated Guests *</label>
-            <input type="number" id="catGuests" class="custom-input" min="5" max="500" placeholder="e.g. 40" required>
-          </div>
+          <div class="form-group"><label for="catDate">Event Date *</label><input type="date" id="catDate" class="custom-input" required></div>
+          <div class="form-group"><label for="catGuests">Estimated Guests *</label><input type="number" id="catGuests" class="custom-input" min="5" max="500" placeholder="e.g. 40" required></div>
         </div>
-        <div class="form-group">
-          <label for="catNotes">Lunch Box Notes &amp; Dietary Needs</label>
-          <textarea id="catNotes" class="custom-input" rows="3" placeholder="Tell us about your team size, dietary breakdown, and delivery time..."></textarea>
-        </div>
-        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
-          <span>Submit Concierge Enquiry ↗</span>
-        </button>
+        <div class="form-group"><label for="catNotes">Notes</label><textarea id="catNotes" class="custom-input" rows="3"></textarea></div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;"><span>Submit Concierge Enquiry ↗</span></button>
       </form>
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand-col">
-          <div class="brand-wordmark" style="font-size: 1.85rem;">
-            Frank &amp; Harri<span class="dot">.</span>
-          </div>
-          <p>
-            An artisanal boutique pâtisserie nestled on High Street in Kew Junction, Melbourne. Scratch baking, French viennoiserie, celebration cakes, and custom catering lunch boxes.
-          </p>
-          <div style="margin-top: 1rem; font-size: 0.82rem; color: var(--fh-charcoal-light);">
-            📍 259 High St, Kew VIC 3101 · Tram 48 &amp; 109
-          </div>
+          <div class="brand-wordmark" style="font-size: 1.85rem;">Frank &amp; Harri<span class="dot">.</span></div>
+          <p>An artisanal boutique pâtisserie nestled on High Street in Kew Junction, Melbourne. Scratch baking, French viennoiserie, celebration cakes, and custom lunch boxes.</p>
+          <div style="margin-top: 1rem; font-size: 0.82rem; color: var(--fh-charcoal-light);">📍 259 High St, Kew VIC 3101 · Tram 48 &amp; 109</div>
         </div>
 
         <div class="footer-links-row">
           <div class="footer-col">
             <h4>Creations</h4>
             <ul>
-              <li><a href="lunch-box.html">Create Your Own Lunch Box</a></li>
+              <li><a href="lunch-box.html">Build Your Lunch Box</a></li>
               <li><a href="catering-2.html">Event Catering Menu</a></li>
               <li><a href="index.html#catalogSection">Celebration Cakes</a></li>
               <li><a href="index.html#catalogSection">French Viennoiserie</a></li>
@@ -634,7 +486,6 @@
     </div>
   </footer>
 
-  <!-- Master Application Script -->
   <script src="app.js"></script>
 </body>
 </html>

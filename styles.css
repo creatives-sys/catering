@@ -23098,3 +23098,1176 @@ iframe {
     padding: 10px 14px;
   }
 }
+
+/* ========================================================================
+   POSY-INSPIRED INTERACTIVE LUNCH BOX STUDIO (.posy-*)
+   Sunlit stone canvas · live overhead bento box · capsule tabs · tile sheet
+   ======================================================================== */
+
+.posy-page-body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #161816;
+  font-family: var(--font-brand, "Jost", sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.posy-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 16%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 48%),
+    radial-gradient(circle at 82% 72%, rgba(214, 212, 206, 0.65) 0%, rgba(214, 212, 206, 0) 52%),
+    linear-gradient(155deg, #f3f2ef 0%, #e7e6e2 55%, #dedcd7 100%);
+}
+
+.posy-app.posy-embedded {
+  min-height: calc(100vh - 135px);
+  min-height: calc(100dvh - 135px);
+  justify-content: space-between;
+}
+
+.posy-surprise-float {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 16;
+}
+
+/* Minimal Floating Top Bar */
+.posy-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 18px 12px;
+  pointer-events: none;
+}
+
+.posy-topbar-left,
+.posy-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.posy-brand {
+  font-family: var(--font-heading, "Cormorant Garamond", serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #171a16;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.posy-circle-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #1a1d19;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(20, 22, 18, 0.08);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease;
+}
+
+.posy-circle-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.posy-circle-btn:active {
+  transform: scale(0.92);
+}
+
+.posy-bag-icon-btn .cart-counter {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #2f6b48;
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.posy-pill-btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #181b17;
+  font-family: var(--font-brand);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(20, 22, 18, 0.08);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease;
+}
+
+.posy-pill-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.posy-pill-btn:active {
+  transform: scale(0.94);
+}
+
+.posy-pill-btn.is-rolling {
+  animation: posyShake 0.4s ease;
+}
+
+@keyframes posyShake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg) scale(1.04); }
+  75% { transform: rotate(5deg) scale(1.04); }
+}
+
+/* Live Interactive Canvas Stage */
+.posy-canvas {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 58px 20px 28px;
+  overflow: hidden;
+}
+
+.posy-sunray {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.48) 50%, rgba(255, 255, 255, 0) 64%);
+  pointer-events: none;
+}
+
+.posy-stage-center {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Overhead Sculpted Bento Lunch Box */
+.posy-box-wrap {
+  position: relative;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.35s ease, transform 0.35s ease;
+  width: min(390px, 78vw);
+}
+
+.posy-box-wrap[data-size="small"] {
+  width: min(315px, 72vw);
+}
+
+.posy-box-wrap[data-size="large"] {
+  width: min(460px, 84vw);
+}
+
+.posy-box-rim {
+  position: relative;
+  padding: 13px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #b5bfb1 0%, #a7b2a3 55%, #93a08f 100%);
+  border: 1px solid #8a9785;
+  box-shadow:
+    0 26px 54px rgba(58, 71, 54, 0.22),
+    0 6px 18px rgba(58, 71, 54, 0.12),
+    inset 0 2px 2px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 6px rgba(58, 71, 54, 0.24);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.posy-box-wrap.is-shuffling .posy-box-rim {
+  transform: scale(0.95) rotate(-1.5deg);
+}
+
+.posy-box-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #edf0eb;
+  box-shadow: inset 0 2px 8px rgba(58, 71, 54, 0.16);
+  min-height: 196px;
+  align-content: stretch;
+}
+
+.posy-box-wrap[data-size="small"] .posy-box-inner {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 176px;
+}
+
+.posy-box-wrap[data-size="large"] .posy-box-inner {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 214px;
+}
+
+.posy-slot {
+  position: relative;
+  border-radius: 14px;
+  background: #f6f8f5;
+  border: 1.5px dashed #a7b2a3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  min-height: 82px;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+  overflow: hidden;
+  text-align: center;
+}
+
+.posy-slot:hover {
+  border-color: #3a4736;
+}
+
+.posy-slot.is-active {
+  border-style: solid;
+  border-color: #3a4736;
+  background: #ffffff;
+}
+
+.posy-slot.is-filled {
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.9);
+  background: #ffffff;
+  padding: 0;
+  box-shadow: 0 6px 14px rgba(34, 30, 22, 0.12);
+}
+
+.posy-slot.is-pop {
+  animation: posyDishPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes posyDishPop {
+  0% { transform: scale(0.76) rotate(-4deg); }
+  55% { transform: scale(1.06) rotate(1.5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.posy-slot-img {
+  width: 100%;
+  height: 100%;
+  min-height: 82px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Multi-item scrollable image carousel inside compartment (e.g., 2+ proteins) */
+.posy-slot.is-carousel {
+  padding: 0;
+  touch-action: pan-x;
+}
+
+.posy-slot-carousel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 82px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.posy-slot-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.posy-slot-slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+}
+
+.posy-slot-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #161816;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  padding: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.posy-slot-nav:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.posy-slot-nav.is-prev { left: 4px; }
+.posy-slot-nav.is-next { right: 4px; }
+
+.posy-slot-dots {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(18, 20, 17, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 4;
+}
+
+.posy-slot-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.posy-slot-dot.active {
+  background: #ffffff;
+  width: 11px;
+  border-radius: 999px;
+}
+
+.posy-slot-tag {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(20, 24, 19, 0.72);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.posy-slot-qty {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #161816;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+}
+
+.posy-slot-empty-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c6858;
+}
+
+.posy-slot-empty-plus {
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #7c8977;
+  margin-bottom: 2px;
+}
+
+.posy-canvas-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #363c35;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Floating Canvas Buttons (Shuffle Left, Undo/Redo Right) */
+.posy-float-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  color: #1c201b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(20, 22, 18, 0.1);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease, background 0.16s ease;
+}
+
+.posy-float-btn:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.posy-float-btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.posy-float-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.posy-float-left {
+  position: absolute;
+  left: 18px;
+  bottom: 20px;
+  z-index: 15;
+}
+
+.posy-float-right {
+  position: absolute;
+  right: 18px;
+  bottom: 20px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Confetti Layer */
+.posy-confetti-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 30;
+}
+
+/* Rounded White Bottom Builder Sheet */
+.posy-sheet {
+  position: relative;
+  z-index: 25;
+  flex: 0 0 auto;
+  background: #ffffff;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -10px 40px rgba(24, 28, 22, 0.08);
+  padding: 16px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+}
+
+.posy-sheet-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Capsule Segmented Category Tabs */
+.posy-tabs-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.posy-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.posy-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f1f1ee;
+  min-width: 100%;
+  justify-content: flex-start;
+}
+
+.posy-tab {
+  flex: 1 0 auto;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #5b6058;
+  font-family: var(--font-brand);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.posy-tab:hover {
+  color: #161816;
+}
+
+.posy-tab.active {
+  background: #ffffff;
+  color: #151814;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(20, 22, 18, 0.08);
+}
+
+/* Horizontal Minimal Product Tile Carousel */
+.posy-tiles-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 2px 14px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+
+.posy-tiles-row::-webkit-scrollbar {
+  display: none;
+}
+
+.posy-tile {
+  flex: 0 0 124px;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.posy-tile-media {
+  position: relative;
+  width: 124px;
+  height: 112px;
+  border-radius: 18px;
+  background: #f5f5f2;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.posy-tile.is-selected .posy-tile-media {
+  border-color: #161816;
+}
+
+.posy-tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.posy-tile:hover .posy-tile-img {
+  transform: scale(1.04);
+}
+
+.posy-tile-add-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #141614;
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.posy-tile-add-btn:active {
+  transform: scale(0.86);
+}
+
+/* Morphing Pill Stepper inside Tile (exact Posy reference!) */
+.posy-tile-stepper {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.posy-tile-step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #161816;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.posy-tile-step-btn.is-plus {
+  background: #141614;
+  color: #ffffff;
+}
+
+.posy-tile-step-btn:active {
+  transform: scale(0.86);
+}
+
+.posy-tile-qty {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #161816;
+  min-width: 18px;
+  text-align: center;
+}
+
+.posy-tile-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #171a16;
+  line-height: 1.22;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.posy-tile-price {
+  font-size: 0.76rem;
+  color: #6b7068;
+  margin-top: 2px;
+}
+
+/* Bottom Action Footer */
+.posy-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #f0f0ec;
+}
+
+.posy-price-col {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.posy-total {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #141614;
+}
+
+.posy-meta {
+  font-size: 0.76rem;
+  color: #6d726a;
+  margin-top: 2px;
+}
+
+.posy-primary-btn {
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: none;
+  background: #2f6b48;
+  color: #ffffff;
+  font-family: var(--font-brand);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(47, 107, 72, 0.24);
+  transition: background 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+
+.posy-primary-btn:hover {
+  background: #25583a;
+  transform: translateY(-1px);
+}
+
+.posy-primary-btn:active {
+  transform: scale(0.96);
+}
+
+/* Size Option Card inside the "Size" Tab */
+.posy-size-tile {
+  flex: 0 0 156px;
+  padding: 14px 14px 12px;
+  border-radius: 18px;
+  background: #f6f6f3;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-brand);
+  transition: all 0.18s ease;
+  scroll-snap-align: start;
+}
+
+.posy-size-tile.active {
+  background: #141614;
+  color: #ffffff;
+  border-color: #141614;
+}
+
+.posy-size-tile-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.posy-size-tile-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.posy-size-tile-price {
+  font-size: 0.88rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.posy-size-tile-meta {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  opacity: 0.72;
+}
+
+/* Slide-Up "Your box" Summary Sheet */
+.posy-bag-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(18, 20, 17, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+
+.posy-bag-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.posy-bag-sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 920;
+  width: min(520px, 100%);
+  max-height: 76dvh;
+  background: #ffffff;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -16px 48px rgba(18, 20, 17, 0.18);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 104%);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.posy-bag-sheet.open {
+  transform: translate(-50%, 0);
+}
+
+.posy-bag-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: #e1e1dd;
+  margin: 0 auto 12px;
+  flex-shrink: 0;
+}
+
+.posy-bag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.posy-bag-title {
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin: 0;
+  color: #151814;
+}
+
+.posy-bag-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f3f0;
+  color: #161816;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.posy-bag-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+
+.posy-bag-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f2f2ee;
+}
+
+.posy-bag-row:last-child {
+  border-bottom: none;
+}
+
+.posy-bag-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #f5f5f2;
+  flex-shrink: 0;
+}
+
+.posy-bag-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.posy-bag-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #151814;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.posy-bag-unit {
+  font-size: 0.74rem;
+  color: #6d726a;
+}
+
+.posy-bag-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #f3f3f0;
+  flex-shrink: 0;
+}
+
+.posy-bag-step-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #151814;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.posy-bag-step-btn.is-plus {
+  background: #141614;
+  color: #ffffff;
+}
+
+.posy-bag-qty {
+  min-width: 18px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.posy-bag-change-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #f2f2ee;
+  color: #161816;
+  font-family: var(--font-brand);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.posy-bag-change-btn.active {
+  background: #161816;
+  color: #ffffff;
+}
+
+.posy-bag-line-price {
+  min-width: 58px;
+  text-align: right;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #151814;
+  flex-shrink: 0;
+}
+
+.posy-bag-note-wrap {
+  padding: 10px 0 6px;
+  flex-shrink: 0;
+}
+
+.posy-bag-note-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid #e4e4df;
+  background: #fafaf8;
+  font-family: var(--font-brand);
+  font-size: 16px;
+  color: #151814;
+}
+
+.posy-bag-note-input:focus {
+  outline: none;
+  border-color: #2f6b48;
+  background: #ffffff;
+}
+
+.posy-bag-footer {
+  padding-top: 12px;
+  border-top: 1px solid #eeeeea;
+  flex-shrink: 0;
+}
+
+.posy-bag-subtotal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.96rem;
+  color: #151814;
+  margin-bottom: 12px;
+}
+
+.posy-bag-subtotal-row strong {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.posy-bag-cta {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Desktop Refinement: Spacious Center Stage + Wide Rounded Dock */
+@media (min-width: 900px) {
+  .posy-sheet {
+    width: min(920px, calc(100% - 40px));
+    margin: 0 auto 20px;
+    border-radius: 28px;
+    padding: 18px 8px 18px;
+    box-shadow: 0 18px 50px rgba(24, 28, 22, 0.1);
+  }
+
+  .posy-tabs {
+    justify-content: center;
+  }
+
+  .posy-float-left {
+    left: 28px;
+    bottom: 32px;
+  }
+
+  .posy-float-right {
+    right: 28px;
+    bottom: 32px;
+  }
+
+  .posy-bag-sheet {
+    bottom: 20px;
+    border-radius: 28px;
+    transform: translate(-50%, calc(100% + 40px));
+  }
+
+  .posy-bag-sheet.open {
+    transform: translate(-50%, 0);
+  }
+
+  .posy-bag-note-input {
+    font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .posy-app.posy-embedded {
+    min-height: calc(100dvh - 110px);
+  }
+
+  .posy-canvas {
+    min-height: 255px;
+    padding: 52px 14px 20px;
+  }
+
+  .posy-surprise-float {
+    top: 12px;
+    right: 12px;
+    height: 36px;
+    padding: 0 15px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .posy-topbar {
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 8px;
+  }
+
+  .posy-brand {
+    font-size: 1.32rem;
+  }
+
+  .posy-canvas {
+    min-height: 235px;
+    padding: 54px 12px 16px;
+  }
+
+  .posy-box-rim {
+    padding: 9px;
+    border-radius: 22px;
+  }
+
+  .posy-box-inner {
+    gap: 6px;
+    padding: 7px;
+    border-radius: 15px;
+    min-height: 148px;
+  }
+
+  .posy-slot,
+  .posy-slot-img {
+    min-height: 64px;
+  }
+
+  .posy-float-left {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .posy-float-right {
+    right: 12px;
+    bottom: 12px;
+    gap: 8px;
+  }
+
+  .posy-float-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .posy-sheet-inner {
+    padding: 0 14px;
+  }
+
+  .posy-tile {
+    flex: 0 0 112px;
+  }
+
+  .posy-tile-media {
+    width: 112px;
+    height: 102px;
+  }
+
+  .posy-tab {
+    padding: 7px 13px;
+    font-size: 0.8rem;
+  }
+
+  .posy-total {
+    font-size: 1.35rem;
+  }
+
+  .posy-primary-btn {
+    height: 44px;
+    padding: 0 22px;
+    font-size: 0.86rem;
+  }
+}

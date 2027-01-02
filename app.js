@@ -7043,9 +7043,679 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
-  // 22. Create Your Own Lunch Box Builder (lunch-box.html)
+  // 22. Create Your Own Lunch Box Builder — Posy-Style Studio (lunch-box.html)
   // --------------------------------------------------------------------------
   function initLunchBoxBuilder() {
+    const posyStudio = document.getElementById('posyStudio');
+    if (!posyStudio) return;
+
+    const BOX_SIZES = {
+      small: {
+        id: 'small',
+        name: 'Small',
+        label: 'Small Box',
+        price: 16.90,
+        meta: '1 Protein · 1 Salad · 1 Base · 1 Dressing',
+        allowedCats: ['size', 'proteins', 'salads', 'base', 'dressings'],
+        allowances: { base: 1, proteins: 1, salads: 1, dressings: 1, extras: 0, sweets: 0, drinks: 0 }
+      },
+      medium: {
+        id: 'medium',
+        name: 'Medium',
+        label: 'Medium Box',
+        price: 23.90,
+        meta: '1 Protein · 2 Salads · 1 Base · 1 Dressing · 1 Side',
+        allowedCats: ['size', 'proteins', 'salads', 'base', 'dressings', 'extras'],
+        allowances: { base: 1, proteins: 1, salads: 2, dressings: 1, extras: 1, sweets: 0, drinks: 0 }
+      },
+      large: {
+        id: 'large',
+        name: 'Large',
+        label: 'Large Box',
+        price: 31.90,
+        meta: '2 Proteins · 2 Salads · 1 Base · 2 Dressings · 1 Side · 1 Sweet · Drinks',
+        allowedCats: ['size', 'proteins', 'salads', 'base', 'dressings', 'extras', 'sweets', 'drinks'],
+        allowances: { base: 1, proteins: 2, salads: 2, dressings: 2, extras: 1, sweets: 1, drinks: 0 }
+      }
+    };
+
+    // Box Size FIRST, followed by menu categories dynamically matched per size
+    const CATS = [
+      { key: 'size', label: 'Box Size', extraCost: 0 },
+      { key: 'proteins', label: 'Proteins', extraCost: 6.50 },
+      { key: 'salads', label: 'Salads', extraCost: 5.00 },
+      { key: 'base', label: 'Base', extraCost: 4.00 },
+      { key: 'dressings', label: 'Dressings', extraCost: 1.50 },
+      { key: 'extras', label: 'Sides', extraCost: 3.50 },
+      { key: 'sweets', label: 'Sweets', extraCost: 4.90 },
+      { key: 'drinks', label: 'Drinks', extraCost: 4.50 }
+    ];
+
+    const ITEMS = [
+      // PROTEINS
+      { id: 'prot-chicken', cat: 'proteins', name: 'Poached Chicken', upgrade: 0, img: 'assets/images/hero-catering.png' },
+      { id: 'prot-goujons', cat: 'proteins', name: 'Chicken Goujons', upgrade: 0, img: 'assets/images/collection-kids.jpg' },
+      { id: 'prot-salmon', cat: 'proteins', name: 'Atlantic Salmon', upgrade: 3.50, img: 'assets/images/hero-catering.png' },
+      { id: 'prot-smoked', cat: 'proteins', name: 'Smoked Salmon', upgrade: 3.00, img: 'assets/images/real/ribbon-sandwiches.jpg' },
+      { id: 'prot-lamb', cat: 'proteins', name: 'Victorian Lamb', upgrade: 4.50, img: 'assets/images/hero-catering-banner-alt.jpg' },
+      { id: 'prot-eggplant', cat: 'proteins', name: 'Eggplant Schnitzel', upgrade: 0, img: 'assets/images/collection-salads.png' },
+      { id: 'prot-tofu', cat: 'proteins', name: 'Sesame Tofu', upgrade: 0, img: 'assets/images/real/cypriot-grain-salad.png' },
+      { id: 'prot-halloumi', cat: 'proteins', name: 'Seared Halloumi', upgrade: 1.50, img: 'assets/images/real/mini-quiche.jpg' },
+
+      // SALADS
+      { id: 'sal-cypriot', cat: 'salads', name: 'Cypriot Grain', upgrade: 0, img: 'assets/images/real/cypriot-grain-salad.png' },
+      { id: 'sal-potato', cat: 'salads', name: 'Chat Potato', upgrade: 0, img: 'assets/images/real/potato-salad.png' },
+      { id: 'sal-supergreen', cat: 'salads', name: 'Supergreen Kale', upgrade: 0, img: 'assets/images/collection-salads.png' },
+      { id: 'sal-tomato', cat: 'salads', name: 'Heirloom Tomato', upgrade: 0, img: 'assets/images/collection-salads.png' },
+      { id: 'sal-pumpkin', cat: 'salads', name: 'Roast Pumpkin', upgrade: 0, img: 'assets/images/real/cypriot-grain-salad.png' },
+      { id: 'sal-fruit', cat: 'salads', name: 'Fruit & Berry', upgrade: 1.50, img: 'assets/images/hero-catering-banner-alt.jpg' },
+
+      // BASE
+      { id: 'base-rosemary', cat: 'base', name: 'Rosemary Focaccia', upgrade: 0, img: 'assets/images/real/focaccia-classic.png' },
+      { id: 'base-pesto', cat: 'base', name: 'Pesto Focaccia', upgrade: 1.50, img: 'assets/images/real/focaccia-pesto.png' },
+      { id: 'base-harissa', cat: 'base', name: 'Harissa Focaccia', upgrade: 1.00, img: 'assets/images/real/focaccia-harissa.png' },
+      { id: 'base-quinoa', cat: 'base', name: 'Quinoa & Rice', upgrade: 0, img: 'assets/images/real/cypriot-grain-salad.png' },
+      { id: 'base-greens', cat: 'base', name: 'Rocket & Spinach', upgrade: 0, img: 'assets/images/collection-salads.png' },
+      { id: 'base-gfroll', cat: 'base', name: 'GF Artisan Roll', upgrade: 1.50, img: 'assets/images/real/ribbon-sandwiches.jpg' },
+
+      // DRESSINGS
+      { id: 'drs-goddess', cat: 'dressings', name: 'Green Goddess', upgrade: 0, img: 'assets/images/collection-salads.png' },
+      { id: 'drs-mustard', cat: 'dressings', name: 'Honey Mustard', upgrade: 0, img: 'assets/images/real/potato-salad.png' },
+      { id: 'drs-dill', cat: 'dressings', name: 'Dill Crème', upgrade: 0, img: 'assets/images/real/cypriot-grain-salad.png' },
+      { id: 'drs-aioli', cat: 'dressings', name: 'Garlic Aioli', upgrade: 0, img: 'assets/images/real/mini-sausage-rolls.jpg' },
+      { id: 'drs-lemon', cat: 'dressings', name: 'Lemon Oil', upgrade: 0, img: 'assets/images/collection-salads.png' },
+      { id: 'drs-sesame', cat: 'dressings', name: 'Ginger Sesame', upgrade: 0, img: 'assets/images/real/cypriot-grain-salad.png' },
+
+      // SIDES
+      { id: 'ext-avo', cat: 'extras', name: 'Half Avocado', upgrade: 0, extraPrice: 3.00, img: 'assets/images/collection-salads.png' },
+      { id: 'ext-hummus', cat: 'extras', name: 'Hummus & Crisps', upgrade: 0, extraPrice: 3.50, img: 'assets/images/real/focaccia-classic.png' },
+      { id: 'ext-olives', cat: 'extras', name: 'Olives & Pickles', upgrade: 0, extraPrice: 2.50, img: 'assets/images/real/cypriot-grain-salad.png' },
+      { id: 'ext-arancini', cat: 'extras', name: 'Pumpkin Arancini', upgrade: 1.00, extraPrice: 4.50, img: 'assets/images/real/mini-quiche.jpg' },
+      { id: 'ext-egg', cat: 'extras', name: 'Soft-Boiled Egg', upgrade: 0, extraPrice: 2.50, img: 'assets/images/real/mini-quiche.jpg' },
+      { id: 'ext-sausage', cat: 'extras', name: 'Sausage Roll', upgrade: 0.50, extraPrice: 4.00, img: 'assets/images/real/mini-sausage-rolls.jpg' },
+
+      // SWEETS
+      { id: 'swt-cookie', cat: 'sweets', name: 'Choc Chip Cookie', upgrade: 0, extraPrice: 4.50, img: 'assets/images/real/choc-chip-cookies.jpg' },
+      { id: 'swt-croissant', cat: 'sweets', name: 'Mini Croissant', upgrade: 0, extraPrice: 4.90, img: 'assets/images/real/mini-croissants-box.png' },
+      { id: 'swt-cupcake', cat: 'sweets', name: 'Raspberry Cupcake', upgrade: 0.50, extraPrice: 5.20, img: 'assets/images/real/vanilla-raspberry-cupcakes.png' },
+      { id: 'swt-pastry', cat: 'sweets', name: 'Pastry Duo', upgrade: 2.00, extraPrice: 6.90, img: 'assets/images/real/mini-pastries-box.png' },
+      { id: 'swt-cake', cat: 'sweets', name: 'Cake Tasting Cube', upgrade: 1.50, extraPrice: 6.50, img: 'assets/images/real/cake-tasting-box.png' },
+
+      // DRINKS
+      { id: 'drk-citrus', cat: 'drinks', name: 'Citrus Spritz', upgrade: 0, extraPrice: 4.50, img: 'assets/images/hero-catering-banner-alt.jpg' },
+      { id: 'drk-oj', cat: 'drinks', name: 'Orange Juice', upgrade: 0, extraPrice: 5.50, img: 'assets/images/hero-catering-banner-alt.jpg' },
+      { id: 'drk-coffee', cat: 'drinks', name: 'Cold Brew', upgrade: 0, extraPrice: 5.50, img: 'assets/images/hero-catering.png' },
+      { id: 'drk-water', cat: 'drinks', name: 'Spring Water', upgrade: 0, extraPrice: 3.00, img: 'assets/images/hero-catering-banner-alt.jpg' }
+    ];
+
+    // State with real Undo / Redo snapshot history (Starts on Box Size!)
+    let state = {
+      size: 'medium',
+      activeTab: 'size',
+      includeCutlery: false,
+      note: '',
+      counts: {} // { itemId: qty }
+    };
+
+    function getVisibleCats() {
+      const allowed = getSize().allowedCats || CATS.map(c => c.key);
+      return CATS.filter(c => allowed.includes(c.key));
+    }
+
+    function pruneCountsForSize() {
+      const allowed = getSize().allowedCats || CATS.map(c => c.key);
+      Object.keys(state.counts).forEach(itemId => {
+        const item = getItem(itemId);
+        if (!item || !allowed.includes(item.cat)) {
+          delete state.counts[itemId];
+        }
+      });
+      if (!allowed.includes(state.activeTab)) {
+        state.activeTab = 'size';
+      }
+    }
+    const undoStack = [];
+    const redoStack = [];
+    let wasComplete = false;
+
+    function cloneState(s) {
+      return {
+        size: s.size,
+        activeTab: s.activeTab,
+        includeCutlery: s.includeCutlery,
+        note: s.note,
+        counts: { ...s.counts }
+      };
+    }
+
+    function pushUndo() {
+      undoStack.push(cloneState(state));
+      if (undoStack.length > 40) undoStack.shift();
+      redoStack.length = 0;
+    }
+
+    // DOM Elements
+    const boxWrap = document.getElementById('posyBoxWrap');
+    const boxVisual = document.getElementById('posyBoxVisual');
+    const canvasPill = document.getElementById('posyCanvasPill');
+    const surpriseBtn = document.getElementById('posySurpriseBtn');
+    const shuffleBtn = document.getElementById('posyShuffleBtn');
+    const undoBtn = document.getElementById('posyUndoBtn');
+    const redoBtn = document.getElementById('posyRedoBtn');
+    const tabsEl = document.getElementById('posyTabs');
+    const tilesEl = document.getElementById('posyTiles');
+    const totalEl = document.getElementById('posyTotal');
+    const metaEl = document.getElementById('posyMeta');
+    const viewBagBtn = document.getElementById('posyViewBagBtn');
+    const bagBackdrop = document.getElementById('posyBagBackdrop');
+    const bagSheet = document.getElementById('posyBagSheet');
+    const bagCloseBtn = document.getElementById('posyBagCloseBtn');
+    const bagList = document.getElementById('posyBagList');
+    const bagSubtotalLabel = document.getElementById('posyBagSubtotalLabel');
+    const bagSubtotal = document.getElementById('posyBagSubtotal');
+    const noteInput = document.getElementById('posyNoteInput');
+    const addToBagBtn = document.getElementById('posyAddToBagBtn');
+
+    const getItem = (id) => ITEMS.find(i => i.id === id);
+    const getCat = (key) => CATS.find(c => c.key === key);
+    const getSize = () => BOX_SIZES[state.size] || BOX_SIZES.medium;
+
+    function computePricing() {
+      const sizeCfg = getSize();
+      let extrasTotal = 0;
+      let totalItems = 0;
+      let filledCore = 0;
+      let totalCore = 0;
+      const lineItems = [];
+
+      CATS.filter(c => c.key !== 'size').forEach(cat => {
+        const allowance = sizeCfg.allowances[cat.key] || 0;
+        let usedSlots = 0;
+        let catPickedCount = 0;
+
+        ITEMS.filter(i => i.cat === cat.key).forEach(item => {
+          const qty = state.counts[item.id] || 0;
+          if (qty <= 0) return;
+
+          catPickedCount += qty;
+          totalItems += qty;
+
+          let itemLineCost = 0;
+          for (let k = 0; k < qty; k++) {
+            const isExtra = usedSlots >= allowance;
+            const unitCost = isExtra
+              ? (item.extraPrice !== undefined ? item.extraPrice : (cat.extraCost + (item.upgrade || 0)))
+              : (item.upgrade || 0);
+            itemLineCost += unitCost;
+            usedSlots += 1;
+          }
+
+          itemLineCost = Math.round(itemLineCost * 100) / 100;
+          extrasTotal += itemLineCost;
+
+          lineItems.push({
+            item,
+            cat,
+            qty,
+            lineCost: itemLineCost,
+            unitDisplay: Math.round((itemLineCost / qty) * 100) / 100
+          });
+        });
+
+        if (allowance > 0) {
+          totalCore += allowance;
+          filledCore += Math.min(allowance, catPickedCount);
+        }
+      });
+
+      const cutleryCost = state.includeCutlery ? 1.00 : 0;
+      const grandTotal = Math.round((sizeCfg.price + extrasTotal + cutleryCost) * 100) / 100;
+      return { sizeCfg, extrasTotal, cutleryCost, grandTotal, totalItems, filledCore, totalCore, lineItems };
+    }
+
+    function getNextUnitPrice(item) {
+      const sizeCfg = getSize();
+      const cat = getCat(item.cat);
+      const allowance = sizeCfg.allowances[item.cat] || 0;
+      const catUsed = ITEMS.filter(i => i.cat === item.cat).reduce((s, i) => s + (state.counts[i.id] || 0), 0);
+      const isExtra = catUsed >= allowance;
+      const price = isExtra
+        ? (item.extraPrice !== undefined ? item.extraPrice : (cat.extraCost + (item.upgrade || 0)))
+        : (item.upgrade || 0);
+      return price > 0 ? `$${price.toFixed(2)}` : 'Included';
+    }
+
+    function burstConfetti() {
+      const layer = document.getElementById('posyConfettiLayer');
+      if (!layer) return;
+      const colors = ['#2f6b48', '#7e9676', '#c8a96e', '#e7dec9', '#1c211e', '#a7b2a3'];
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('span');
+        p.className = 'lbw-confetti-piece';
+        const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.3;
+        const dist = 75 + Math.random() * 140;
+        p.style.background = colors[i % colors.length];
+        p.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+        p.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist - 30)}px`);
+        p.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 520)}deg`);
+        p.style.borderRadius = i % 2 === 0 ? '50%' : '2px';
+        layer.appendChild(p);
+        setTimeout(() => p.remove(), 900);
+      }
+    }
+
+    function renderBoxVisual(popCat = '') {
+      if (!boxVisual || !boxWrap) return;
+      const { sizeCfg, filledCore, totalCore } = computePricing();
+      boxWrap.setAttribute('data-size', sizeCfg.id);
+
+      const isComplete = totalCore > 0 && filledCore >= totalCore;
+      if (isComplete && !wasComplete) burstConfetti();
+      wasComplete = isComplete;
+
+      if (canvasPill) {
+        canvasPill.textContent = isComplete
+          ? `${sizeCfg.name} Box · Ready ★`
+          : `${sizeCfg.name} Box · ${filledCore} / ${totalCore}`;
+      }
+
+      const displayCats = getVisibleCats().filter(c => c.key !== 'size');
+
+      boxVisual.innerHTML = displayCats.map(cat => {
+        const picked = ITEMS.filter(i => i.cat === cat.key && (state.counts[i.id] || 0) > 0);
+        const totalQty = picked.reduce((s, i) => s + (state.counts[i.id] || 0), 0);
+        const isActive = state.activeTab === cat.key;
+        const isPop = popCat === cat.key;
+
+        if (picked.length > 1) {
+          // Multi-item scrollable image carousel inside compartment (e.g., 2+ proteins)
+          return `
+            <div class="posy-slot is-filled is-carousel ${isActive ? 'is-active' : ''} ${isPop ? 'is-pop' : ''}" data-posy-tab-jump="${cat.key}" aria-label="${cat.label}: ${picked.length} items">
+              <div class="posy-slot-carousel" data-carousel-cat="${cat.key}">
+                ${picked.map(it => {
+                  const q = state.counts[it.id] || 0;
+                  return `
+                    <div class="posy-slot-slide">
+                      <img src="${it.img}" alt="${it.name}" class="posy-slot-img">
+                      <span class="posy-slot-tag">${q > 1 ? `${q}× ` : ''}${it.name}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              <button type="button" class="posy-slot-nav is-prev" data-slide-dir="-1" data-slide-cat="${cat.key}" aria-label="Previous ${cat.label}">‹</button>
+              <button type="button" class="posy-slot-nav is-next" data-slide-dir="1" data-slide-cat="${cat.key}" aria-label="Next ${cat.label}">›</button>
+              <span class="posy-slot-qty">${totalQty}</span>
+              <div class="posy-slot-dots" data-dots-cat="${cat.key}">
+                ${picked.map((_, idx) => `<button type="button" class="posy-slot-dot ${idx === 0 ? 'active' : ''}" data-dot-idx="${idx}" data-dot-cat="${cat.key}" aria-label="View item ${idx + 1}"></button>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        if (picked.length === 1) {
+          const lead = picked[0];
+          return `
+            <button type="button" class="posy-slot is-filled ${isActive ? 'is-active' : ''} ${isPop ? 'is-pop' : ''}" data-posy-tab-jump="${cat.key}" aria-label="${cat.label}: ${lead.name}">
+              <img src="${lead.img}" alt="" class="posy-slot-img">
+              ${totalQty > 1 ? `<span class="posy-slot-qty">${totalQty}</span>` : ''}
+              <span class="posy-slot-tag">${lead.name}</span>
+            </button>
+          `;
+        }
+
+        return `
+          <button type="button" class="posy-slot ${isActive ? 'is-active' : ''}" data-posy-tab-jump="${cat.key}" aria-label="Add ${cat.label}">
+            <span class="posy-slot-empty-plus">+</span>
+            <span class="posy-slot-empty-label">${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      boxVisual.querySelectorAll('[data-posy-tab-jump]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('.posy-slot-nav') || e.target.closest('.posy-slot-dot')) return;
+          state.activeTab = el.getAttribute('data-posy-tab-jump');
+          renderTabs();
+          renderTiles();
+          renderBoxVisual('');
+        });
+      });
+
+      // Wire carousel arrows, dots & scroll-snap dot sync
+      boxVisual.querySelectorAll('.posy-slot-carousel').forEach(track => {
+        const catKey = track.getAttribute('data-carousel-cat');
+        const dots = boxVisual.querySelectorAll(`.posy-slot-dot[data-dot-cat="${catKey}"]`);
+
+        const syncDots = () => {
+          if (!track.clientWidth) return;
+          const idx = Math.round(track.scrollLeft / track.clientWidth);
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        };
+        track.addEventListener('scroll', syncDots, { passive: true });
+      });
+
+      boxVisual.querySelectorAll('.posy-slot-nav').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const catKey = btn.getAttribute('data-slide-cat');
+          const dir = parseInt(btn.getAttribute('data-slide-dir'), 10) || 1;
+          const track = boxVisual.querySelector(`.posy-slot-carousel[data-carousel-cat="${catKey}"]`);
+          if (track) track.scrollBy({ left: dir * track.clientWidth, behavior: 'smooth' });
+        });
+      });
+
+      boxVisual.querySelectorAll('.posy-slot-dot').forEach(dot => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const catKey = dot.getAttribute('data-dot-cat');
+          const idx = parseInt(dot.getAttribute('data-dot-idx'), 10) || 0;
+          const track = boxVisual.querySelector(`.posy-slot-carousel[data-carousel-cat="${catKey}"]`);
+          if (track) track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderTabs() {
+      if (!tabsEl) return;
+      const visibleCats = getVisibleCats();
+      tabsEl.innerHTML = visibleCats.map(cat => `
+        <button type="button" class="posy-tab ${state.activeTab === cat.key ? 'active' : ''}" data-posy-tab="${cat.key}" role="tab" aria-selected="${state.activeTab === cat.key}">
+          ${cat.label}
+        </button>
+      `).join('');
+
+      tabsEl.querySelectorAll('[data-posy-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-posy-tab');
+          renderTabs();
+          renderTiles();
+          renderBoxVisual('');
+        });
+      });
+    }
+
+    function renderTiles() {
+      if (!tilesEl) return;
+
+      if (state.activeTab === 'size') {
+        tilesEl.innerHTML = Object.values(BOX_SIZES).map(sz => `
+          <button type="button" class="posy-size-tile ${state.size === sz.id ? 'active' : ''}" data-posy-size="${sz.id}">
+            <div class="posy-size-tile-top">
+              <span class="posy-size-tile-name">${sz.name}</span>
+              <span class="posy-size-tile-price">$${sz.price.toFixed(2)}</span>
+            </div>
+            <div class="posy-size-tile-meta">${sz.meta}</div>
+          </button>
+        `).join('');
+
+        tilesEl.querySelectorAll('[data-posy-size]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const next = btn.getAttribute('data-posy-size');
+            if (next === state.size) {
+              // Tapping active size jumps right into Proteins!
+              state.activeTab = 'proteins';
+              renderAll('');
+              return;
+            }
+            pushUndo();
+            state.size = next;
+            pruneCountsForSize();
+            renderAll('');
+            showToast(`${getSize().name} menu loaded.`);
+          });
+        });
+        return;
+      }
+
+      const list = ITEMS.filter(i => i.cat === state.activeTab);
+      tilesEl.innerHTML = list.map(item => {
+        const qty = state.counts[item.id] || 0;
+        const priceLabel = getNextUnitPrice(item);
+        return `
+          <div class="posy-tile ${qty > 0 ? 'is-selected' : ''}">
+            <div class="posy-tile-media" data-posy-quick="${item.id}">
+              <img src="${item.img}" alt="${item.name}" class="posy-tile-img" loading="lazy">
+              ${qty === 0 ? `
+                <button type="button" class="posy-tile-add-btn" data-posy-inc="${item.id}" aria-label="Add ${item.name}">+</button>
+              ` : `
+                <div class="posy-tile-stepper">
+                  <button type="button" class="posy-tile-step-btn" data-posy-dec="${item.id}" aria-label="Remove one ${item.name}">−</button>
+                  <span class="posy-tile-qty">${qty}</span>
+                  <button type="button" class="posy-tile-step-btn is-plus" data-posy-inc="${item.id}" aria-label="Add one more ${item.name}">+</button>
+                </div>
+              `}
+            </div>
+            <div class="posy-tile-name">${item.name}</div>
+            <div class="posy-tile-price">${priceLabel}</div>
+          </div>
+        `;
+      }).join('');
+
+      tilesEl.querySelectorAll('[data-posy-inc]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          changeQty(btn.getAttribute('data-posy-inc'), 1);
+        });
+      });
+
+      tilesEl.querySelectorAll('[data-posy-dec]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          changeQty(btn.getAttribute('data-posy-dec'), -1);
+        });
+      });
+
+      tilesEl.querySelectorAll('[data-posy-quick]').forEach(media => {
+        media.addEventListener('click', () => {
+          const id = media.getAttribute('data-posy-quick');
+          if ((state.counts[id] || 0) === 0) changeQty(id, 1);
+        });
+      });
+    }
+
+    function changeQty(itemId, delta) {
+      const item = getItem(itemId);
+      if (!item) return;
+      const curr = state.counts[itemId] || 0;
+      const next = Math.max(0, Math.min(20, curr + delta));
+      if (next === curr) return;
+      pushUndo();
+      if (next === 0) delete state.counts[itemId];
+      else state.counts[itemId] = next;
+      renderAll(delta > 0 ? item.cat : '');
+    }
+
+    function renderFooterAndUndo() {
+      const { sizeCfg, grandTotal, totalItems } = computePricing();
+      if (totalEl) totalEl.textContent = `$${grandTotal.toFixed(2)}`;
+      if (metaEl) metaEl.textContent = `${sizeCfg.name} · ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`;
+      if (undoBtn) undoBtn.disabled = undoStack.length === 0;
+      if (redoBtn) redoBtn.disabled = redoStack.length === 0;
+    }
+
+    function renderBagSheet() {
+      if (!bagList) return;
+      const { sizeCfg, grandTotal, totalItems, lineItems } = computePricing();
+
+      const rowsHtml = lineItems.map(entry => `
+        <div class="posy-bag-row">
+          <img src="${entry.item.img}" alt="" class="posy-bag-thumb">
+          <div class="posy-bag-info">
+            <div class="posy-bag-name">${entry.item.name}</div>
+            <div class="posy-bag-unit">${entry.lineCost === 0 ? 'Included' : `$${entry.unitDisplay.toFixed(2)} ea`}</div>
+          </div>
+          <div class="posy-bag-stepper">
+            <button type="button" class="posy-bag-step-btn" data-bag-dec="${entry.item.id}" aria-label="Decrease ${entry.item.name}">−</button>
+            <span class="posy-bag-qty">${entry.qty}</span>
+            <button type="button" class="posy-bag-step-btn is-plus" data-bag-inc="${entry.item.id}" aria-label="Increase ${entry.item.name}">+</button>
+          </div>
+          <div class="posy-bag-line-price">${entry.lineCost === 0 ? 'Incl.' : `$${entry.lineCost.toFixed(2)}`}</div>
+        </div>
+      `).join('');
+
+      const sizeRowHtml = `
+        <div class="posy-bag-row">
+          <img src="assets/images/real/focaccia-classic.png" alt="" class="posy-bag-thumb">
+          <div class="posy-bag-info">
+            <div class="posy-bag-name">${sizeCfg.label}</div>
+            <div class="posy-bag-unit">Base box</div>
+          </div>
+          <button type="button" class="posy-bag-change-btn" id="posyChangeSizeBtn">Change</button>
+          <div class="posy-bag-line-price">$${sizeCfg.price.toFixed(2)}</div>
+        </div>
+      `;
+
+      const cutleryRowHtml = `
+        <div class="posy-bag-row">
+          <img src="assets/images/catering-icons/cat-boxes.png" alt="" class="posy-bag-thumb" style="object-fit:contain; padding:6px;">
+          <div class="posy-bag-info">
+            <div class="posy-bag-name">Eco Cutlery</div>
+            <div class="posy-bag-unit">Bamboo &amp; serviette</div>
+          </div>
+          <button type="button" class="posy-bag-change-btn ${state.includeCutlery ? 'active' : ''}" id="posyCutleryToggleBtn">${state.includeCutlery ? 'Added ✓' : 'Add'}</button>
+          <div class="posy-bag-line-price">$1.00</div>
+        </div>
+      `;
+
+      bagList.innerHTML = (rowsHtml || `<div style="padding: 18px 0; text-align:center; color:#868b83; font-size:0.86rem;">Tap + on items to fill your box.</div>`) + sizeRowHtml + cutleryRowHtml;
+
+      bagList.querySelectorAll('[data-bag-inc]').forEach(btn => {
+        btn.addEventListener('click', () => changeQty(btn.getAttribute('data-bag-inc'), 1));
+      });
+      bagList.querySelectorAll('[data-bag-dec]').forEach(btn => {
+        btn.addEventListener('click', () => changeQty(btn.getAttribute('data-bag-dec'), -1));
+      });
+      document.getElementById('posyChangeSizeBtn')?.addEventListener('click', () => {
+        closeBagSheet();
+        state.activeTab = 'size';
+        renderTabs();
+        renderTiles();
+      });
+      document.getElementById('posyCutleryToggleBtn')?.addEventListener('click', () => {
+        pushUndo();
+        state.includeCutlery = !state.includeCutlery;
+        renderAll('');
+      });
+
+      if (bagSubtotalLabel) bagSubtotalLabel.textContent = `Subtotal (${totalItems} ${totalItems === 1 ? 'item' : 'items'})`;
+      if (bagSubtotal) bagSubtotal.textContent = `$${grandTotal.toFixed(2)}`;
+      if (noteInput && noteInput.value !== state.note) noteInput.value = state.note;
+    }
+
+    function openBagSheet() {
+      renderBagSheet();
+      bagBackdrop?.classList.add('open');
+      bagSheet?.classList.add('open');
+    }
+
+    function closeBagSheet() {
+      bagBackdrop?.classList.remove('open');
+      bagSheet?.classList.remove('open');
+    }
+
+    function fillSurprise() {
+      pushUndo();
+      const sizeCfg = getSize();
+      state.counts = {};
+      wasComplete = false;
+
+      if (surpriseBtn) {
+        surpriseBtn.classList.remove('is-rolling');
+        void surpriseBtn.offsetWidth;
+        surpriseBtn.classList.add('is-rolling');
+      }
+      if (boxWrap) {
+        boxWrap.classList.add('is-shuffling');
+        setTimeout(() => boxWrap.classList.remove('is-shuffling'), 280);
+      }
+
+      const plan = CATS.filter(c => (sizeCfg.allowances[c.key] || 0) > 0).map(cat => {
+        const pool = [...ITEMS.filter(i => i.cat === cat.key)];
+        const count = sizeCfg.allowances[cat.key];
+        const chosen = [];
+        while (chosen.length < count && pool.length > 0) {
+          chosen.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0].id);
+        }
+        return { key: cat.key, ids: chosen };
+      });
+
+      plan.forEach((step, idx) => {
+        setTimeout(() => {
+          step.ids.forEach(id => { state.counts[id] = (state.counts[id] || 0) + 1; });
+          renderAll(step.key);
+        }, idx * 80);
+      });
+    }
+
+    function renderAll(popCat = '') {
+      renderBoxVisual(popCat);
+      renderTabs();
+      renderTiles();
+      renderFooterAndUndo();
+      if (bagSheet?.classList.contains('open')) renderBagSheet();
+    }
+
+    // Bind Controls
+    surpriseBtn?.addEventListener('click', fillSurprise);
+    shuffleBtn?.addEventListener('click', fillSurprise);
+
+    undoBtn?.addEventListener('click', () => {
+      if (undoStack.length === 0) return;
+      redoStack.push(cloneState(state));
+      state = undoStack.pop();
+      renderAll('');
+    });
+
+    redoBtn?.addEventListener('click', () => {
+      if (redoStack.length === 0) return;
+      undoStack.push(cloneState(state));
+      state = redoStack.pop();
+      renderAll('');
+    });
+
+    viewBagBtn?.addEventListener('click', openBagSheet);
+    bagCloseBtn?.addEventListener('click', closeBagSheet);
+    bagBackdrop?.addEventListener('click', closeBagSheet);
+    noteInput?.addEventListener('input', (e) => { state.note = e.target.value; });
+
+    addToBagBtn?.addEventListener('click', () => {
+      const { sizeCfg, grandTotal, totalItems, lineItems } = computePricing();
+      if (totalItems === 0) {
+        closeBagSheet();
+        showToast('Add a protein, salad, or base first.');
+        return;
+      }
+
+      const addons = lineItems.map(l => `${l.qty}× ${l.item.name}`);
+      if (state.includeCutlery) addons.push('Eco Cutlery');
+      if (state.note.trim()) addons.push(`Note: ${state.note.trim()}`);
+
+      const leadImg = lineItems[0]?.item.img || 'assets/images/collection-salads.png';
+      const title = state.note.trim() ? `Custom ${sizeCfg.name} Box — ${state.note.trim()}` : `Custom ${sizeCfg.name} Lunch Box`;
+
+      addToCart({
+        id: `posy-box-${Date.now()}`,
+        name: title,
+        price: grandTotal,
+        image: leadImg,
+        size: sizeCfg.label,
+        flavour: lineItems.slice(0, 2).map(l => l.item.name).join(' · '),
+        addons,
+        qty: 1
+      });
+
+      closeBagSheet();
+      openCartDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && bagSheet?.classList.contains('open')) closeBagSheet();
+    });
+
+    renderAll('');
+  }
+
+  function _legacyLunchBoxBuilderUnused() {
     const studio = document.getElementById('lunchBoxStudio');
     if (!studio) return;
 
